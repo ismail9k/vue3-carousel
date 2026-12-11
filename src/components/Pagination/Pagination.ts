@@ -103,6 +103,15 @@ export const Pagination = defineComponent<PaginationProps>({
           }
         )
         const active = isActive(slide)
+        const target = getPageTarget(slide)
+        // Use the real slide ID even when navigation steps through a clone.
+        const targetIndex = (
+          carousel.config.wrapAround ? mapNumberToRange : getNumberInRange
+        )({
+          val: target,
+          min: carousel.minSlide,
+          max: carousel.maxSlide,
+        })
         const button = h('button', {
           type: 'button',
           class: {
@@ -111,10 +120,10 @@ export const Pagination = defineComponent<PaginationProps>({
           },
           'aria-label': buttonLabel,
           'aria-pressed': active,
-          'aria-controls': carousel.slides[slide]?.exposed?.id,
+          'aria-controls': carousel.slides[targetIndex]?.exposed?.id,
           title: buttonLabel,
           disabled: props.disableOnClick,
-          onClick: () => carousel.nav.slideTo(getPageTarget(slide)),
+          onClick: () => carousel.nav.slideTo(target),
         })
         const item = h('li', { class: `${prefix}__pagination-item`, key: slide }, button)
         children.push(item)

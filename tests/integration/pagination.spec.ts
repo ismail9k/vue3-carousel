@@ -1,12 +1,14 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, vi } from 'vitest'
-import { nextTick, reactive } from 'vue'
+import { h, nextTick, reactive } from 'vue'
 
 import {
+  Carousel,
   I18N_DEFAULT_CONFIG,
   injectCarousel,
   InjectedCarousel,
   Pagination,
+  Slide,
 } from '@/index'
 
 import RefCarousel from '../components/RefCarousel.vue'
@@ -119,5 +121,100 @@ describe('Navigation.ts', () => {
 
     expect(consoleMock).not.toHaveBeenCalled()
     expect(wrapper.findAll('.carousel__pagination-item').length).toBe(5)
+  })
+})
+
+describe('Pagination aria-controls', () => {
+  it.each([
+    {
+      snapAlign: 'start',
+      wrapAround: false,
+      count: 9,
+      itemsToShow: 3,
+      targets: [0, 3, 8],
+    },
+    {
+      snapAlign: 'center',
+      wrapAround: false,
+      count: 8,
+      itemsToShow: 3,
+      targets: [1, 4, 7],
+    },
+    { snapAlign: 'end', wrapAround: true, count: 8, itemsToShow: 3, targets: [2, 5, 0] },
+    {
+      snapAlign: 'end',
+      wrapAround: true,
+      count: 8,
+      itemsToShow: 2.5,
+      targets: [1, 4, 6, 1],
+    },
+    {
+      snapAlign: 'end',
+      wrapAround: false,
+      count: 8,
+      itemsToShow: 2.5,
+      targets: [1, 4, 6, 7],
+    },
+  ] as const)(
+    'references its navigation targets with $snapAlign alignment and $itemsToShow slides shown (wrapAround: $wrapAround)',
+    async ({ snapAlign, wrapAround, count, itemsToShow, targets }) => {
+      vi.useFakeTimers()
+      const wrapper = mount(Carousel, {
+        props: { itemsToShow, itemsToScroll: 3, snapAlign, wrapAround },
+        slots: {
+          default: () =>
+            Array.from({ length: count }, (_, i) =>
+              h(Slide, { key: i, id: `slide-${i}` })
+            ),
+          addons: () => h(Pagination, { paginateByItemsToShow: true }),
+        },
+      })
+      try {
+        await nextTick()
+        const buttons = wrapper.findAll('.carousel__pagination-button')
+        expect(buttons).toHaveLength(targets.length)
+        for (const [page, target] of targets.entries()) {
+          await buttons[page].trigger('click')
+          if (itemsToShow === 2.5 && page === targets.length - 1) {
+            expect(wrapper.emitted('slide-start')?.at(-1)?.[0]).toMatchObject({
+              slidingToIndex: wrapAround ? 9 : 7,
+            })
+          }
+          vi.advanceTimersByTime(300)
+          await nextTick()
+          const activeSlide = wrapper.get(
+            '.carousel__slide--active:not(.carousel__slide--clone)'
+          )
+          expect(activeSlide.attributes('id')).toBe(`slide-${target}`)
+          expect(buttons[page].attributes('aria-controls')).toBe(
+            activeSlide.attributes('id')
+          )
+        }
+      } finally {
+        wrapper.unmount()
+        vi.useRealTimers()
+      }
+    }
+  )
+
+  it('still references individual slides when page grouping is off', async () => {
+    const wrapper = mount(Carousel, {
+      props: { itemsToShow: 3 },
+      slots: {
+        default: () =>
+          Array.from({ length: 4 }, (_, i) => h(Slide, { key: i, id: `slide-${i}` })),
+        addons: () => h(Pagination),
+      },
+    })
+    try {
+      await nextTick()
+      expect(
+        wrapper
+          .findAll('.carousel__pagination-button')
+          .map((button) => button.attributes('aria-controls'))
+      ).toEqual(['slide-0', 'slide-1', 'slide-2', 'slide-3'])
+    } finally {
+      wrapper.unmount()
+    }
   })
 })
