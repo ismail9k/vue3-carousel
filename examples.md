@@ -426,7 +426,7 @@ img {
 
 ## Native CSS
 
-A scroll-snap carousel driven by the browser, with the regular navigation and pagination on top.
+A scroll-snap carousel driven by the browser. Its buttons and markers are drawn with CSS where the browser supports that, and by the regular navigation and pagination elsewhere.
 
 ```vue
 <script setup>
@@ -434,7 +434,9 @@ import 'vue3-carousel/carousel.css'
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 
 const carouselConfig = {
-  nativeCss: true,
+  // CSS-only buttons and markers where the browser has them;
+  // the Navigation and Pagination below are the fallback elsewhere
+  nativeCss: { navigation: true, pagination: true },
   itemsToShow: 2.5,
   gap: 10,
   snapAlign: 'start',

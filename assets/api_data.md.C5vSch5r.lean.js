@@ -1,0 +1,1 @@
+import{_ as i,o as e,c as a,ag as s}from"./chunks/framework.6uqSfbGU.js";const k=JSON.parse('{"title":"Data","description":"","frontmatter":{},"headers":[],"relativePath":"api/data.md","filePath":"api/data.md"}'),d={name:"api/data.md"};function n(l,t,o,r,h,p){return e(),a("div",null,[...t[0]||(t[0]=[s("",7)])])}const g=i(d,[["render",n]]);export{k as __pageData,g as default};
