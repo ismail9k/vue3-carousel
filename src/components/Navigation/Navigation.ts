@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, inject, PropType } from 'vue'
+import { defineComponent, h, inject, PropType } from 'vue'
 
 import { DEFAULT_CLASS_PREFIX, injectCarousel, NormalizedDir } from '@/shared'
 
@@ -15,10 +15,10 @@ export const Navigation = defineComponent<NavigationProps>({
     },
   },
   setup(props, { slots, attrs }) {
-    let carousel = inject(injectCarousel, null)!
+    const injectedCarousel = inject(injectCarousel, null)
     const { next: slotNext, prev: slotPrev } = slots
 
-    const getPrevIcon = () => {
+    const getPrevIcon = (dir: NormalizedDir) => {
       const directionIcons: Record<NormalizedDir, IconNameValue> = {
         btt: 'arrowDown',
         ltr: 'arrowLeft',
@@ -26,9 +26,9 @@ export const Navigation = defineComponent<NavigationProps>({
         ttb: 'arrowUp',
       }
 
-      return directionIcons[carousel.normalizedDir]
+      return directionIcons[dir]
     }
-    const getNextIcon = () => {
+    const getNextIcon = (dir: NormalizedDir) => {
       const directionIcons: Record<NormalizedDir, IconNameValue> = {
         btt: 'arrowUp',
         ltr: 'arrowRight',
@@ -36,20 +36,11 @@ export const Navigation = defineComponent<NavigationProps>({
         ttb: 'arrowDown',
       }
 
-      return directionIcons[carousel.normalizedDir]
+      return directionIcons[dir]
     }
 
-    const prevDisabled = computed(
-      () => !carousel.config.wrapAround && carousel.currentSlide <= carousel.minSlide
-    )
-    const nextDisabled = computed(
-      () => !carousel.config.wrapAround && carousel.currentSlide >= carousel.maxSlide
-    )
-
     return () => {
-      if (props.carousel) {
-        carousel = props.carousel
-      }
+      const carousel = props.carousel ?? injectedCarousel
       if (!carousel) {
         console.warn(
           '[vue3-carousel]: A carousel component must be provided for the navigation component to display'
@@ -62,41 +53,43 @@ export const Navigation = defineComponent<NavigationProps>({
       if (carousel.isMarquee) {
         return ''
       }
-      const { i18n } = carousel.config
+      const { i18n, wrapAround } = carousel.config
+      const prevDisabled = !wrapAround && carousel.currentSlide <= carousel.minSlide
+      const nextDisabled = !wrapAround && carousel.currentSlide >= carousel.maxSlide
       const prefix = carousel.config.classPrefix || DEFAULT_CLASS_PREFIX
       const prevButton = h(
         'button',
         {
           type: 'button',
-          disabled: prevDisabled.value,
+          disabled: prevDisabled,
           'aria-label': i18n['ariaPreviousSlide'],
           title: i18n['ariaPreviousSlide'],
           onClick: () => carousel.nav.prev(),
           ...attrs,
           class: [
             `${prefix}__prev`,
-            { [`${prefix}__prev--disabled`]: prevDisabled.value },
+            { [`${prefix}__prev--disabled`]: prevDisabled },
             attrs.class,
           ],
         },
-        slotPrev?.() || h(Icon, { name: getPrevIcon(), carousel })
+        slotPrev?.() || h(Icon, { name: getPrevIcon(carousel.normalizedDir), carousel })
       )
       const nextButton = h(
         'button',
         {
           type: 'button',
-          disabled: nextDisabled.value,
+          disabled: nextDisabled,
           'aria-label': i18n['ariaNextSlide'],
           title: i18n['ariaNextSlide'],
           onClick: () => carousel.nav.next(),
           ...attrs,
           class: [
             `${prefix}__next`,
-            { [`${prefix}__next--disabled`]: nextDisabled.value },
+            { [`${prefix}__next--disabled`]: nextDisabled },
             attrs.class,
           ],
         },
-        slotNext?.() || h(Icon, { name: getNextIcon(), carousel })
+        slotNext?.() || h(Icon, { name: getNextIcon(carousel.normalizedDir), carousel })
       )
 
       return [prevButton, nextButton]

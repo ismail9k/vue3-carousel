@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, inject, PropType, VNode } from 'vue'
+import { defineComponent, h, inject, PropType, VNode } from 'vue'
 
 import { DEFAULT_CLASS_PREFIX, injectCarousel } from '@/shared'
 import {
@@ -21,64 +21,18 @@ export const Pagination = defineComponent<PaginationProps>({
     },
     carousel: {
       type: Object as PropType<PaginationProps['carousel']>,
-    }
+    },
   },
   setup(props) {
-    let carousel = inject(injectCarousel, null)!
-
-    const itemsToShow = computed(() => carousel.config.itemsToShow as number)
-    const offset = computed(() =>
-      getSnapAlignOffset({
-        align: carousel.config.snapAlign,
-        itemsToShow: itemsToShow.value,
-      })
-    )
-    const isPaginated = computed(
-      () => props.paginateByItemsToShow && itemsToShow.value > 1
-    )
-    const currentPage = computed(() =>
-      Math.ceil((carousel.activeSlide - offset.value) / itemsToShow.value)
-    )
-    const pageCount = computed(() => Math.ceil(carousel.slidesCount / itemsToShow.value))
-
-    // Without wrapAround the last step lands on the last slide, which can give a
-    // page past the end; clamp it there instead of wrapping to the first page.
-    const isActive = (slide: number): boolean =>
-      (carousel.config.wrapAround ? mapNumberToRange : getNumberInRange)(
-        isPaginated.value
-          ? {
-              val: currentPage.value,
-              max: pageCount.value - 1,
-              min: 0,
-            }
-          : {
-              val: carousel.activeSlide,
-              max: carousel.maxSlide,
-              min: carousel.minSlide,
-            }
-      ) === slide
-
-    // Without wrapAround the last page targets the last slide, where next() also
-    // lands, so the Navigation button disables there too.
-    const getPageTarget = (slide: number): number => {
-      if (!isPaginated.value) {
-        return slide
-      }
-      const index = Math.floor(slide * itemsToShow.value + offset.value)
-      const reachesEnd =
-        !carousel.config.wrapAround &&
-        itemsToShow.value <= carousel.slidesCount &&
-        index - offset.value >= carousel.slidesCount - itemsToShow.value
-      return reachesEnd ? carousel.maxSlide : index
-    }
+    const injectedCarousel = inject(injectCarousel, null)
 
     return () => {
-      if (props.carousel) {
-        carousel = props.carousel;
-      }
+      const carousel = props.carousel ?? injectedCarousel
       if (!carousel) {
-        console.warn('[vue3-carousel]: A carousel component must be provided for the pagination component to display')
-        return '';
+        console.warn(
+          '[vue3-carousel]: A carousel component must be provided for the pagination component to display'
+        )
+        return ''
       }
       if (carousel.isMarquee) {
         return ''
@@ -86,17 +40,57 @@ export const Pagination = defineComponent<PaginationProps>({
       if (carousel.isLocked) {
         return ''
       }
+      const itemsToShow = Number(carousel.config.itemsToShow)
+      const isPaginated = props.paginateByItemsToShow && itemsToShow > 1
+      const offset = getSnapAlignOffset({
+        align: carousel.config.snapAlign,
+        itemsToShow,
+      })
+      const currentPage = Math.ceil((carousel.activeSlide - offset) / itemsToShow)
+      const pageCount = Math.ceil(carousel.slidesCount / itemsToShow)
+
+      // Without wrapAround the last step lands on the last slide, which can give a
+      // page past the end; clamp it there instead of wrapping to the first page.
+      const isActive = (slide: number): boolean =>
+        (carousel.config.wrapAround ? mapNumberToRange : getNumberInRange)(
+          isPaginated
+            ? {
+                val: currentPage,
+                max: pageCount - 1,
+                min: 0,
+              }
+            : {
+                val: carousel.activeSlide,
+                max: carousel.maxSlide,
+                min: carousel.minSlide,
+              }
+        ) === slide
+
+      // Without wrapAround the last page targets the last slide, where next() also
+      // lands, so the Navigation button disables there too.
+      const getPageTarget = (slide: number): number => {
+        if (!isPaginated) {
+          return slide
+        }
+        const index = Math.floor(slide * itemsToShow + offset)
+        const reachesEnd =
+          !carousel.config.wrapAround &&
+          itemsToShow <= carousel.slidesCount &&
+          index - offset >= carousel.slidesCount - itemsToShow
+        return reachesEnd ? carousel.maxSlide : index
+      }
+
       const prefix = carousel.config.classPrefix || DEFAULT_CLASS_PREFIX
       const children: Array<VNode> = []
 
       for (
-        let slide = isPaginated.value ? 0 : carousel.minSlide;
-        slide <= (isPaginated.value ? pageCount.value - 1 : carousel.maxSlide);
+        let slide = isPaginated ? 0 : carousel.minSlide;
+        slide <= (isPaginated ? pageCount - 1 : carousel.maxSlide);
         slide++
       ) {
         const buttonLabel = i18nFormatter(
           carousel.config.i18n[
-            isPaginated.value ? 'ariaNavigateToPage' : 'ariaNavigateToSlide'
+            isPaginated ? 'ariaNavigateToPage' : 'ariaNavigateToSlide'
           ],
           {
             slideNumber: slide + 1,
