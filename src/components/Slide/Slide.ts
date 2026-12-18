@@ -63,7 +63,9 @@ export const Slide = defineComponent({
     }
 
     expose({
-      id: props.id,
+      get id() {
+        return props.id
+      },
       setIndex,
       getBoundingRect,
     })
