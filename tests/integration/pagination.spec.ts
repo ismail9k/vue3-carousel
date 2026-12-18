@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, vi } from 'vitest'
-import { h, nextTick, reactive } from 'vue'
+import { h, nextTick, reactive, ref } from 'vue'
 
 import {
   Carousel,
@@ -125,6 +125,34 @@ describe('Navigation.ts', () => {
 })
 
 describe('Pagination aria-controls', () => {
+  it('updates the pagination target when a mounted slide ID changes', async () => {
+    const slideId = ref('initial-slide-id')
+    const wrapper = mount(Carousel, {
+      slots: {
+        default: () => [
+          h(Slide, { key: 'first', id: slideId.value }),
+          h(Slide, { key: 'second', id: 'second-slide' }),
+        ],
+        addons: () => h(Pagination),
+      },
+    })
+
+    try {
+      await nextTick()
+      const slide = wrapper.get('#initial-slide-id').element
+      const button = wrapper.get('.carousel__pagination-button')
+      expect(button.attributes('aria-controls')).toBe('initial-slide-id')
+
+      slideId.value = 'updated-slide-id'
+      await nextTick()
+
+      expect(wrapper.get('#updated-slide-id').element).toBe(slide)
+      expect(button.attributes('aria-controls')).toBe('updated-slide-id')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it.each([
     {
       snapAlign: 'start',
