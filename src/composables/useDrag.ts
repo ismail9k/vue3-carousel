@@ -1,4 +1,4 @@
-import { ref, reactive, computed, Ref } from 'vue'
+import { ref, reactive, computed, onBeforeUnmount, Ref } from 'vue'
 
 import { throttle } from '@/utils'
 
@@ -12,6 +12,7 @@ export interface UseDragOptions {
   onDrag?: ({ deltaX, deltaY, isTouch }: DragEventData) => void
   onDragStart?: () => void
   onDragEnd?: () => void
+  onDragCancel?: () => void
 }
 
 export function useDrag(options: UseDragOptions) {
@@ -52,7 +53,7 @@ export function useDrag(options: UseDragOptions) {
       }
     }
 
-    // A drag that never ended (e.g. touchcancel) may still have a frame scheduled
+    // Supersede any queued frame left by an unfinished gesture.
     throttledApplyDrag.cancel()
     hasPendingMove = false
     const { x, y } = getPosition(event)
@@ -63,6 +64,9 @@ export function useDrag(options: UseDragOptions) {
     const endEvent = isTouch ? 'touchend' : 'mouseup'
     document.addEventListener(moveEvent, handleDrag, { passive: isTouch })
     document.addEventListener(endEvent, handleDragEnd, { passive: true })
+    if (isTouch) {
+      document.addEventListener('touchcancel', handleDragCancel, { passive: true })
+    }
 
     options.onDragStart?.()
   }
@@ -109,15 +113,29 @@ export function useDrag(options: UseDragOptions) {
 
     options.onDragEnd?.()
 
+    resetDrag()
+  }
+
+  const handleDragCancel = (): void => {
+    options.onDragCancel?.()
+    resetDrag()
+  }
+
+  const resetDrag = (): void => {
+    throttledApplyDrag.cancel()
+    hasPendingMove = false
     dragged.x = 0
     dragged.y = 0
     isDragging.value = false
 
-    const moveEvent = isTouch ? 'touchmove' : 'mousemove'
-    const endEvent = isTouch ? 'touchend' : 'mouseup'
-    document.removeEventListener(moveEvent, handleDrag)
-    document.removeEventListener(endEvent, handleDragEnd)
+    document.removeEventListener('touchmove', handleDrag)
+    document.removeEventListener('touchend', handleDragEnd)
+    document.removeEventListener('touchcancel', handleDragCancel)
+    document.removeEventListener('mousemove', handleDrag)
+    document.removeEventListener('mouseup', handleDragEnd)
   }
+
+  onBeforeUnmount(resetDrag)
 
   return {
     dragged,
