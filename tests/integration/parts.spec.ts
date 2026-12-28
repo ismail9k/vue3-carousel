@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref, shallowRef, VNode } from 'vue'
 
 import {
+  Autoplay,
   Carousel,
   CarouselExposed,
   Counter,
@@ -125,5 +126,53 @@ describe('carousel parts', () => {
     expect(buttons[2].attributes('aria-controls')).toBe(
       wrapper.findAll('.carousel__slide')[2].attributes('id')
     )
+  })
+
+  it.each([
+    { props: { dir: 'rtl' }, classes: [] },
+    { props: { dir: 'ttb', height: 200 }, classes: ['is-vertical'] },
+    { props: { dir: 'btt', height: 200 }, classes: ['is-vertical', 'is-btt'] },
+    { props: { nativeCss: true }, classes: [] },
+  ] as const)('works in a real carousel with $props', async ({ props, classes }) => {
+    const wrapper = mount(Carousel, {
+      props,
+      slots: {
+        default: slides(4),
+        addons: () => [h(Autoplay), h(Counter), h(Progress), h(Thumbnails)],
+      },
+    })
+    await nextTick()
+    await wrapper.findAll('.carousel__thumbnails-button')[1].trigger('click')
+
+    expect(wrapper.get('.carousel__counter').text()).toBe('2 / 4')
+    expect(wrapper.get('.carousel__progress-bar').attributes('style')).toContain('0.5')
+    expect(wrapper.find('.carousel__autoplay').exists()).toBe(true)
+    expect(wrapper.get('.carousel__thumbnails').attributes('dir')).toBe(
+      'dir' in props && props.dir === 'rtl' ? 'rtl' : 'ltr'
+    )
+    for (const part of ['progress', 'thumbnails']) {
+      expect(wrapper.get(`.carousel__${part}`).classes()).toEqual([
+        `carousel__${part}`,
+        ...classes,
+      ])
+    }
+  })
+
+  it.each([
+    { effect: 'marquee', props: { marquee: true } },
+    { effect: 'locked', props: { disableWhenSlidesFit: true, itemsToShow: 4 } },
+  ] as const)('renders no part in a real $effect carousel', async ({ props }) => {
+    const wrapper = mount(Carousel, {
+      props,
+      slots: {
+        default: slides(4),
+        addons: () => [h(Autoplay), h(Counter), h(Progress), h(Thumbnails)],
+      },
+    })
+    await nextTick()
+
+    for (const part of ['autoplay', 'counter', 'progress', 'thumbnails']) {
+      expect(wrapper.find(`.carousel__${part}`).exists()).toBe(false)
+    }
   })
 })

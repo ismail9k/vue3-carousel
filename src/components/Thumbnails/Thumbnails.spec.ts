@@ -115,6 +115,29 @@ describe('Thumbnails', () => {
     }
   )
 
+  it('shows the current thumbnail when the list first appears', async () => {
+    const rect = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: Element) {
+        return this.getAttribute('aria-current')
+          ? new DOMRect(400, 0, 80, 80)
+          : new DOMRect(0, 0, 200, 80)
+      })
+    const carousel = makeCarousel({ activeSlide: 2 })
+    const wrapper = mountThumbnails(carousel)
+    await nextTick()
+    expect(wrapper.get('ol').element.scrollLeft).toBe(340)
+
+    // A locked carousel removes the list, so unlocking renders a new one
+    Object.assign(carousel, { isLocked: true })
+    await nextTick()
+    Object.assign(carousel, { isLocked: false })
+    await nextTick()
+    await nextTick()
+    expect(wrapper.get('ol').element.scrollLeft).toBe(340)
+    rect.mockRestore()
+  })
+
   it.each([{ slidesCount: 0 }, { isLocked: true }, { isMarquee: true }])(
     'renders nothing with %o',
     async (state) => {

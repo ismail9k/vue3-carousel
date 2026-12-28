@@ -47,7 +47,7 @@ With a custom [`classPrefix`](/components/carousel#class-prefix), `carousel` in 
 | `--vc-progress-height`     | `4px`                     | Thickness of the bar                                           |
 | `--vc-progress`            | -                         | Set by the component on the bar, from 0 to 1                   |
 
-Inside the carousel the bar runs along the bottom edge, or along the side of a vertical carousel. Outside, it follows the page layout. It fills in the carousel's direction, including right-to-left and bottom-to-top.
+Inside the carousel the bar runs along the bottom edge, or along the side of a vertical carousel. Outside, it takes the width of its parent. A vertical bar takes the height of its parent or flex row, and is at least 100px tall. It fills in the carousel's direction, including right-to-left and bottom-to-top.
 
 ## Accessibility
 

@@ -25,10 +25,11 @@ export const Thumbnails = defineComponent({
       return carousel ? getCanonicalIndex(carousel.activeSlide, carousel.slidesCount) : -1
     })
 
-    // Scrolls only the list: scrollIntoView would also scroll the page
+    // Scrolls only the list: scrollIntoView would also scroll the page.
+    // Watching the list too covers its first render and its return after unlocking.
     watch(
-      activeIndex,
-      (index) => {
+      [activeIndex, list],
+      ([index]) => {
         const button = list.value?.children[index]?.firstElementChild
         if (!list.value || !button) {
           return

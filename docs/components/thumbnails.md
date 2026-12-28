@@ -74,6 +74,8 @@ With a custom [`classPrefix`](/components/carousel#class-prefix), `carousel` in 
 
 Placed outside the carousel, the component does not inherit variables set on `.carousel`. Set them on `.carousel__thumbnails` or on a shared parent.
 
+Beside a vertical carousel, give the list a `max-height` in pixels, such as the carousel's height. Without one it grows to fit every thumbnail instead of scrolling.
+
 ## Accessibility
 
 - Each button is labelled "Navigate to slide 3" and the current one has `aria-current`. Change the label with [`i18n`](/config#i18n).
