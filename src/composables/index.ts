@@ -1,3 +1,4 @@
+export * from './useCarouselContext'
 export * from './useDrag'
 export * from './useHover'
 export * from './useMarqueePhase'

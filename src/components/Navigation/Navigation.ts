@@ -1,6 +1,7 @@
-import { defineComponent, h, inject, PropType } from 'vue'
+import { defineComponent, h, PropType } from 'vue'
 
-import { DEFAULT_CLASS_PREFIX, injectCarousel, NormalizedDir } from '@/shared'
+import { useCarouselContext } from '@/composables'
+import { DEFAULT_CLASS_PREFIX, NormalizedDir } from '@/shared'
 
 import { Icon, IconNameValue } from '../Icon'
 
@@ -15,7 +16,7 @@ export const Navigation = defineComponent<NavigationProps>({
     },
   },
   setup(props, { slots, attrs }) {
-    const injectedCarousel = inject(injectCarousel, null)
+    const getCarousel = useCarouselContext(props, 'navigation')
     const { next: slotNext, prev: slotPrev } = slots
 
     const getPrevIcon = (dir: NormalizedDir) => {
@@ -40,17 +41,8 @@ export const Navigation = defineComponent<NavigationProps>({
     }
 
     return () => {
-      const carousel = props.carousel ?? injectedCarousel
+      const carousel = getCarousel()
       if (!carousel) {
-        console.warn(
-          '[vue3-carousel]: A carousel component must be provided for the navigation component to display'
-        )
-        return ''
-      }
-      if (carousel.isLocked) {
-        return ''
-      }
-      if (carousel.isMarquee) {
         return ''
       }
       const { i18n, wrapAround } = carousel.config

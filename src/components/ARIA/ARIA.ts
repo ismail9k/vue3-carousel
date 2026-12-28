@@ -1,7 +1,7 @@
 import { defineComponent, h, inject } from 'vue'
 
 import { DEFAULT_CLASS_PREFIX, injectCarousel } from '@/shared'
-import { i18nFormatter } from '@/utils'
+import { getCanonicalIndex, i18nFormatter } from '@/utils'
 
 export const ARIA = defineComponent({
   name: 'CarouselAria',
@@ -26,7 +26,8 @@ export const ARIA = defineComponent({
         carousel.isMarquee
           ? ''
           : i18nFormatter(carousel.config.i18n['itemXofY'], {
-              currentSlide: carousel.currentSlide + 1,
+              currentSlide:
+                getCanonicalIndex(carousel.currentSlide, carousel.slidesCount) + 1,
               slidesCount: carousel.slidesCount,
             })
       )
