@@ -1,0 +1,47 @@
+:root {
+  --vc-progress-background: var(--vc-clr-secondary);
+  --vc-progress-color: var(--vc-clr-primary);
+  --vc-progress-height: 4px;
+}
+
+.carousel__progress {
+  background: var(--vc-progress-background);
+  display: flex;
+  height: var(--vc-progress-height);
+  width: 100%;
+}
+
+.carousel__progress-bar {
+  background: var(--vc-progress-color);
+  transition: 300ms ease-out;
+  transition-property: height, width;
+  width: calc(var(--vc-progress) * 100%);
+}
+
+.carousel__progress.is-vertical {
+  flex-direction: column;
+  height: 100%;
+  width: var(--vc-progress-height);
+
+  &.is-btt {
+    flex-direction: column-reverse;
+  }
+
+  .carousel__progress-bar {
+    height: calc(var(--vc-progress) * 100%);
+    width: 100%;
+  }
+}
+
+.carousel .carousel__progress {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__progress-bar {
+    transition: none;
+  }
+}
