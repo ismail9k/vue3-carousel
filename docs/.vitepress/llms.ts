@@ -29,7 +29,9 @@ function transformText(text: string, opts: TransformOptions): string {
       block.includes('<img') ? '' : block
     )
     .replace(/<Badge\b[^>]*\btext="([^"]*)"[^>]*\/>/g, '(added in $1)')
-    .replace(/<live-codes\s+:code="examples\.(\w+)"[^>]*\/>/g, (_match, name: string) => {
+    .replace(/<live-codes\s+:code="examples\.(\w+)"[^>]*\/>/g, (tag, name: string) => {
+      // A demo without its code; the same page embeds the code separately
+      if (tag.includes('mode="result"')) return ''
       const code = opts.resolveExample?.(name)
       if (!code) return ''
       embeds.push('```vue\n' + code.trimEnd() + '\n```')

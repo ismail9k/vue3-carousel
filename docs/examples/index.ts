@@ -18,6 +18,8 @@ import MouseWheelExampleRaw from './ExampleMouseWheel.vue?raw'
 // @ts-ignore
 import NativeCssExampleRaw from './ExampleNativeCss.vue?raw'
 // @ts-ignore
+import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
+// @ts-ignore
 import VerticalExampleRaw from './ExampleVertical.vue?raw'
 // @ts-ignore
 import WrapAroundExampleRaw from './ExampleWrapAround.vue?raw'
@@ -35,3 +37,4 @@ export const GalleryExample = formatExample(GalleryExampleRaw)
 export const MouseWheelExample = formatExample(MouseWheelExampleRaw)
 export const MarqueeExample = formatExample(MarqueeExampleRaw)
 export const NativeCssExample = formatExample(NativeCssExampleRaw)
+export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
