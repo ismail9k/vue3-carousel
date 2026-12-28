@@ -30,7 +30,7 @@ Use: Carousel and Slide with one card per slide; Navigation in the addons slot f
 Adapt: take the products, links, image sizes, colors and card markup from this project, and reuse its product card component if it has one. Change the breakpoint values if its cards need more room, and keep itemsToScroll in step with itemsToShow.
 Keep: each card is one real link with its name and price as text, so people can open it in a new tab and reach it with the keyboard; the focus outline is visible and not cut off; images have a fixed aspect ratio so the page does not jump; ariaGallery in i18n says what the products are.
 Do not: write your own scrolling, drag, resize listener or slide index math, and do not add autoplay or a loop. A shopper comparing prices needs the cards to stay still.
-Check: at 375px wide one full card and part of the next are visible, and at 1280px four are; the previous button is disabled at the start and the next button as soon as the last card is in view; dragging a card with the mouse does not open its link, and clicking it does; Tab moves through the visible cards; the console has no errors or warnings.
+Check: at 375px wide one full card and part of the next are visible, and at 1280px four are; the previous button is disabled at the start and the next button as soon as the last card is in view; dragging a card with the mouse does not open its link, and clicking it does; Tab reaches every card and the row moves to show it; the console has no errors or warnings.
 ```
 
 ## Code
