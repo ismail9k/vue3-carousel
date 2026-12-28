@@ -1,0 +1,75 @@
+:root {
+  --vc-thumb-active-color: var(--vc-clr-primary);
+  --vc-thumb-gap: 8px;
+  --vc-thumb-size: 80px;
+}
+
+.carousel__thumbnails {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--vc-thumb-gap);
+  list-style: none;
+  margin: 0;
+  overflow: auto;
+  /* Room for the focus outline, which the scroll area would clip */
+  padding: 4px;
+  scroll-behavior: smooth;
+}
+
+.carousel__thumbnails-item {
+  flex: none;
+}
+
+.carousel__thumbnails-button {
+  background: none;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  margin: 0;
+  min-height: 24px;
+  opacity: 0.6;
+  overflow: hidden;
+  padding: 0;
+  width: var(--vc-thumb-size);
+}
+
+.carousel__thumbnails-button--active {
+  border-color: var(--vc-thumb-active-color);
+  opacity: 1;
+}
+
+.carousel__thumbnails-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--vc-thumb-active-color);
+  outline-offset: 2px;
+}
+
+.carousel__thumbnails-button > img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.carousel__thumbnails.is-vertical {
+  flex-direction: column;
+  max-height: 100%;
+
+  &.is-btt {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (hover: hover) {
+  .carousel__thumbnails-button:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__thumbnails {
+    scroll-behavior: auto;
+  }
+}

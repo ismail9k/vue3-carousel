@@ -14,7 +14,7 @@ export const Counter = defineComponent({
     },
   },
   slots: Object as SlotsType<{
-    default?: { current: number; total: number }
+    default: { current: number; total: number }
   }>,
   setup(props, { slots }) {
     const getCarousel = useCarouselContext(props, 'counter')

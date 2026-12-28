@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { ComponentMountingOptions, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick, reactive } from 'vue'
 
@@ -12,7 +12,10 @@ const makeCarousel = (overrides = {}) =>
     ...overrides,
   }) as InjectedCarousel
 
-const mountCounter = (carousel: InjectedCarousel, slots = {}) =>
+const mountCounter = (
+  carousel: InjectedCarousel,
+  slots?: ComponentMountingOptions<typeof Counter>['slots']
+) =>
   mount(Counter, {
     slots,
     global: { provide: { [injectCarousel as symbol]: carousel } },

@@ -10,6 +10,7 @@ import {
   Pagination,
   Progress,
   Slide,
+  Thumbnails,
 } from '@/index'
 
 type CarouselInstance = InstanceType<typeof Carousel> & CarouselExposed
@@ -111,5 +112,18 @@ describe('carousel parts', () => {
     await nextTick()
     expect(wrapper.get('.carousel__counter.custom').text()).toBe('1 / 3')
     expect(wrapper.find('.carousel__progress.custom').exists()).toBe(true)
+  })
+  it('drives a real carousel through the carousel prop', async () => {
+    const wrapper = mountWithExternal((carousel) => [h(Thumbnails, { carousel })])
+    await nextTick()
+    const buttons = wrapper.findAll('.carousel__thumbnails-button')
+    expect(buttons).toHaveLength(3)
+
+    await buttons[2].trigger('click')
+    expect(buttons[2].attributes('aria-current')).toBe('true')
+    expect(wrapper.get('.carousel__liveregion').text()).toBe('Item 3 of 3')
+    expect(buttons[2].attributes('aria-controls')).toBe(
+      wrapper.findAll('.carousel__slide')[2].attributes('id')
+    )
   })
 })
