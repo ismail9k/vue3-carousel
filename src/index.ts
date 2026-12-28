@@ -1,5 +1,6 @@
 import './theme.css'
 
+export * from '@/components/Autoplay'
 export * from '@/components/Carousel'
 export * from '@/components/Counter'
 export * from '@/components/Icon'

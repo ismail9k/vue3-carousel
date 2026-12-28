@@ -22,8 +22,9 @@ export const ARIA = defineComponent({
           'aria-live': 'polite',
           'aria-atomic': 'true',
         },
-        // A marquee has no current item to announce
-        carousel.isMarquee
+        // A marquee has no current item to announce, and the Autoplay part would
+        // interrupt with every slide it advances
+        carousel.isMarquee || carousel.isAutoplaying
           ? ''
           : i18nFormatter(carousel.config.i18n['itemXofY'], {
               currentSlide:

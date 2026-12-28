@@ -50,6 +50,7 @@ export type InjectedCarousel = Reactive<{
   allSlidesFit: ComputedRef<boolean>
   config: CarouselConfig
   currentSlide: Ref<number>
+  isAutoplaying: Ref<boolean>
   isMarquee: ComputedRef<boolean>
   isSliding: Ref<boolean>
   isLocked: ComputedRef<boolean>
@@ -60,6 +61,7 @@ export type InjectedCarousel = Reactive<{
   minSlide: ComputedRef<number>
   nav: CarouselNav
   normalizedDir: ComputedRef<NormalizedDir>
+  setAutoplaying: (value: boolean) => void
   slideRegistry: SlideRegistry
   slideSize: Ref<number>
   slides: ShallowReactive<Array<ComponentInternalInstance>>

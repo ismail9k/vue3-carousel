@@ -5,6 +5,8 @@ export enum IconName {
   arrowLeft = 'arrowLeft',
   arrowRight = 'arrowRight',
   arrowUp = 'arrowUp',
+  pause = 'pause',
+  play = 'play',
 }
 
 export type IconNameValue = `${IconName}`

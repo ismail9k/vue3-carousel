@@ -12,6 +12,8 @@ export const icons = {
   arrowLeft: 'M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z',
   arrowRight: 'M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z',
   arrowUp: 'M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z',
+  pause: 'M6 19h4V5H6v14zm8-14v14h4V5h-4z',
+  play: 'M8 5v14l11-7z',
 }
 
 function isIconName(candidate: string): candidate is IconName {
