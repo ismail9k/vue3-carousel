@@ -185,7 +185,7 @@ describe('buildLlmsTxt', () => {
     const out = buildLlmsTxt(site, docs)
     expect(
       out.startsWith(
-        '# Vue3-carousel\n\n> A carousel.\n\nInstall with `npm i vue3-carousel`, import `vue3-carousel/carousel.css`, and import `Carousel`, `Slide`, `Navigation` and `Pagination` from `vue3-carousel`.\nEvery page below is also served as Markdown at its `.md` URL. The whole documentation in one file: https://example.test/llms-full.txt\n\n## Introduction\n'
+        '# Vue3-carousel\n\n> A carousel.\n\nInstall with `npm i vue3-carousel`, import `vue3-carousel/carousel.css`, and import the components you need from `vue3-carousel`: `Carousel` and `Slide` are the base, and `Navigation`, `Pagination`, `Thumbnails`, `Autoplay`, `Progress` and `Counter` are optional parts.\nStart from https://example.test/choosing-parts.md to pick parts and settings for a use case instead of writing carousel logic by hand.\nEvery page below is also served as Markdown at its `.md` URL. The whole documentation in one file: https://example.test/llms-full.txt\n\n## Introduction\n'
       )
     ).toBe(true)
     expect(out).toContain(
@@ -194,6 +194,13 @@ describe('buildLlmsTxt', () => {
     expect(out).toContain(
       '## Optional\n\n- [GitHub repository](https://github.com/ismail9k/vue3-carousel)'
     )
+  })
+
+  it('names every part in the llms.txt introduction', () => {
+    const intro = buildLlmsTxt(site, []).split('\n## ')[0]
+    for (const part of ['Autoplay', 'Progress', 'Counter', 'Thumbnails']) {
+      expect(intro).toContain(`\`${part}\``)
+    }
   })
 
   it('omits the summary colon when a page has no prose', () => {

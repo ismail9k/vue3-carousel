@@ -7,6 +7,7 @@ const sidebar = [
     text: 'Introduction',
     items: [
       { text: 'Getting Started', link: '/getting-started' },
+      { text: 'Choosing Parts', link: '/choosing-parts' },
       { text: 'Configuration', link: '/config' },
       { text: 'Examples', link: '/examples' },
     ],
@@ -18,6 +19,10 @@ const sidebar = [
       { text: 'Slide', link: '/components/slide' },
       { text: 'Navigation', link: '/components/navigation' },
       { text: 'Pagination', link: '/components/pagination' },
+      { text: 'Thumbnails', link: '/components/thumbnails' },
+      { text: 'Autoplay', link: '/components/autoplay' },
+      { text: 'Progress', link: '/components/progress' },
+      { text: 'Counter', link: '/components/counter' },
     ],
   },
   {

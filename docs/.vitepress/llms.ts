@@ -115,7 +115,8 @@ export function buildLlmsTxt(site: SiteInfo, docs: AgentDoc[]): string {
     '',
     `> ${site.description}`,
     '',
-    'Install with `npm i vue3-carousel`, import `vue3-carousel/carousel.css`, and import `Carousel`, `Slide`, `Navigation` and `Pagination` from `vue3-carousel`.',
+    'Install with `npm i vue3-carousel`, import `vue3-carousel/carousel.css`, and import the components you need from `vue3-carousel`: `Carousel` and `Slide` are the base, and `Navigation`, `Pagination`, `Thumbnails`, `Autoplay`, `Progress` and `Counter` are optional parts.',
+    `Start from ${site.siteUrl}/choosing-parts.md to pick parts and settings for a use case instead of writing carousel logic by hand.`,
     `Every page below is also served as Markdown at its \`.md\` URL. The whole documentation in one file: ${site.siteUrl}/llms-full.txt`,
     '',
   ]
