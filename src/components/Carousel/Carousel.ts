@@ -649,16 +649,8 @@ export const Carousel = defineComponent({
           })
     }
 
-    const onDragEnd = () => {
-      if (isLocked.value) {
-        activeSlideIndex.value = currentSlideIndex.value
-        return
-      }
-      slideTo(activeSlideIndex.value)
-
-      // slideTo returns early when the drag did not change the slide (under the
-      // threshold or clamped at an edge). The track's return to its slot must
-      // still be transitioned instead of snapping back.
+    // A drag that does not navigate still transitions the track back to its slot.
+    const snapBackDrag = () => {
       const axisOffset = isVertical.value ? dragged.y : dragged.x
       if (!isSliding.value && config.slideEffect !== 'fade' && axisOffset !== 0) {
         isSnappingBack.value = true
@@ -672,11 +664,26 @@ export const Carousel = defineComponent({
       }
     }
 
+    const onDragEnd = () => {
+      if (isLocked.value) {
+        activeSlideIndex.value = currentSlideIndex.value
+        return
+      }
+      slideTo(activeSlideIndex.value)
+      snapBackDrag()
+    }
+
+    const onDragCancel = () => {
+      activeSlideIndex.value = currentSlideIndex.value
+      snapBackDrag()
+    }
+
     const { dragged, isDragging, handleDragStart } = useDrag({
       isSliding,
       onDrag,
       onDragStart,
       onDragEnd,
+      onDragCancel,
     })
 
     const onWheel = ({ deltaX, deltaY, isScrollingForward }: WheelEventData) => {

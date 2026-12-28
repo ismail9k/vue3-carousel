@@ -27,7 +27,9 @@ const mountCarousel = (props: Record<string, unknown> = {}) =>
 const touchEvent = (type: string, clientX: number) => {
   const event = new Event(type, { bubbles: true, cancelable: true })
   const touch = { clientX, clientY: 0 }
-  Object.defineProperty(event, 'touches', { value: type === 'touchend' ? [] : [touch] })
+  Object.defineProperty(event, 'touches', {
+    value: type === 'touchend' || type === 'touchcancel' ? [] : [touch],
+  })
   Object.defineProperty(event, 'changedTouches', { value: [touch] })
   return event
 }
@@ -169,6 +171,42 @@ describe('drag threshold', () => {
     const click = new MouseEvent('click', { cancelable: true })
     window.dispatchEvent(click)
     expect(click.defaultPrevented).toBe(true)
+  })
+
+  it('returns to the starting slide when the browser cancels an active touch drag', async () => {
+    const wrapper = mountCarousel({ touchDrag: { threshold: 0.1 } })
+    const track = wrapper.find('.carousel__track').element as HTMLElement
+    await nextTick()
+    track.dispatchEvent(touchEvent('touchstart', 200))
+    document.dispatchEvent(touchEvent('touchmove', 150))
+    await flushFrame()
+    await nextTick()
+    expect(track.style.transform).toBe('translateX(-50px)')
+
+    document.dispatchEvent(touchEvent('touchcancel', 150))
+    await nextTick()
+    expect(track.style.transform).toBe('translateX(0px)')
+    expect(emittedIndex(wrapper)).toBeUndefined()
+
+    track.dispatchEvent(touchEvent('touchstart', 200))
+    document.dispatchEvent(touchEvent('touchmove', 150))
+    document.dispatchEvent(touchEvent('touchend', 150))
+    await nextTick()
+    expect(emittedIndex(wrapper)).toEqual([1])
+  })
+
+  it('discards a pending touchmove when the browser cancels before the next frame', async () => {
+    const wrapper = mountCarousel({ touchDrag: { threshold: 0.1 } })
+    const track = wrapper.find('.carousel__track').element as HTMLElement
+    await nextTick()
+    track.dispatchEvent(touchEvent('touchstart', 200))
+    document.dispatchEvent(touchEvent('touchmove', 150))
+    document.dispatchEvent(touchEvent('touchcancel', 150))
+    await flushFrame()
+    await nextTick()
+    expect(wrapper.emitted('drag')).toBeUndefined()
+    expect(emittedIndex(wrapper)).toBeUndefined()
+    expect(track.style.transform).toBe('translateX(0px)')
   })
 
   it('does not slide on a release without any move', async () => {
