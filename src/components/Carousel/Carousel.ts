@@ -162,12 +162,14 @@ export const Carousel = defineComponent({
     )
 
     // CSS-only controls (::scroll-button, ::scroll-marker) asked for through
-    // the object form of nativeCss; the stylesheet draws them where supported
+    // the object form of nativeCss; the stylesheet draws them where supported.
+    // Off while locked, like the Navigation and Pagination they stand in for
     const nativeControls = computed(() => {
       const options = typeof config.nativeCss === 'object' ? config.nativeCss : {}
+      const isOn = isNative.value && !isLocked.value
       return {
-        navigation: isNative.value && !!options.navigation,
-        pagination: isNative.value && !!options.pagination,
+        navigation: isOn && !!options.navigation,
+        pagination: isOn && !!options.pagination,
       }
     })
 
