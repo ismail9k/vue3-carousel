@@ -27,6 +27,16 @@ it('finds example pages in the sidebar', () => {
   expect(pages).not.toHaveLength(0)
 })
 
+it('uses every new part in at least one example', () => {
+  const sources = pages
+    .map((page) => read(`${page.path}.md`).match(/examples\.(\w+)/)![1])
+    .map((name) => fs.readFileSync(exampleFile(docsDir, name), 'utf-8'))
+    .join('\n')
+  for (const part of ['Autoplay', 'Progress', 'Counter', 'Thumbnails']) {
+    expect(sources).toContain(`<${part}`)
+  }
+})
+
 describe.each(pages)('example page $path', ({ path: page }) => {
   const source = read(`${page}.md`)
 
