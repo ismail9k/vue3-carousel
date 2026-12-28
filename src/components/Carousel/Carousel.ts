@@ -940,14 +940,9 @@ export const Carousel = defineComponent({
       { deep: true }
     )
 
-    watch(
-      () => props.autoplay,
-      () => resetAutoplay()
-    )
-
-    // Marquee disables autoplay, so restore or stop it when marquee toggles
-    // (a prop change or a breakpoint)
-    watch(isMarquee, () => resetAutoplay())
+    // Use the effective interval: a breakpoint can start, stop or change
+    // autoplay without changing the prop. Marquee still takes precedence.
+    watch([() => config.autoplay, isMarquee], () => resetAutoplay())
 
     // Turning native mode on after mount: the track is no longer transformed,
     // so put the scroller on the current slide once the DOM has updated.
