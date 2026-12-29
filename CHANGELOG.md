@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.20.0](https://github.com/ismail9k/vue3-carousel/releases/tag/v0.20.0) - 2026-12-29
+
+- feat: add `Autoplay`, `Thumbnails`, `Progress` and `Counter` parts (#600) in #601
+- feat: add CSS-only navigation and pagination to `nativeCss` mode (#514) in #592 and #602
+- fix: stop false control warnings and out-of-range slide announcements in #601
+- fix: reset drag state after a canceled touch gesture in #598
+- fix: update autoplay when the active breakpoint changes in #597
+- fix: retarget external carousel navigation and pagination in #596
+- fix: keep pagination `aria-controls` synced with slide IDs in #595
+- fix: point pagination `aria-controls` at its target slide in #594
+- fix: stop a slide change when a drag returns below the threshold in #593
+
 ## [0.19.0](https://github.com/ismail9k/vue3-carousel/releases/tag/v0.19.0) - 2026-10-02
 
 - feat: add `marquee` mode for smooth continuous scrolling (#477) in #584
