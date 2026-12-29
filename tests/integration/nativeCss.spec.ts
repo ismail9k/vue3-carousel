@@ -606,5 +606,40 @@ describe('nativeCss', () => {
       )
       expect(wrapper.vm.nativeControls).toEqual({ navigation: false, pagination: false })
     })
+
+    it('drops the CSS controls while the carousel is locked', async () => {
+      // 5 slides with itemsToShow 5: every slide fits, so there is nothing to navigate
+      const wrapper = mountCarousel({
+        nativeCss: { navigation: true, pagination: true },
+        disableWhenSlidesFit: true,
+        itemsToShow: 5,
+      })
+      await nextTick()
+      const root = wrapper.find('.carousel')
+      expect(root.classes()).toContain('is-native')
+      expect(root.classes()).toContain('is-locked')
+      expect(root.classes()).not.toContain('has-native-navigation')
+      expect(root.classes()).not.toContain('has-native-pagination')
+      expect(root.attributes('style')).not.toContain('--vc-native')
+      expect(wrapper.find('.carousel__slide').attributes('style')).not.toContain(
+        '--vc-native'
+      )
+      expect(wrapper.vm.nativeControls).toEqual({ navigation: false, pagination: false })
+    })
+
+    it('brings the CSS controls back once the carousel unlocks', async () => {
+      const wrapper = mountCarousel({
+        nativeCss: { navigation: true, pagination: true },
+        disableWhenSlidesFit: true,
+        itemsToShow: 5,
+      })
+      await nextTick()
+      await wrapper.setProps({ itemsToShow: 2 })
+      const root = wrapper.find('.carousel')
+      expect(root.classes()).not.toContain('is-locked')
+      expect(root.classes()).toContain('has-native-navigation')
+      expect(root.classes()).toContain('has-native-pagination')
+      expect(wrapper.vm.nativeControls).toEqual({ navigation: true, pagination: true })
+    })
   })
 })
