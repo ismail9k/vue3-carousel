@@ -24,6 +24,12 @@ Every page below is also served as Markdown at its `.md` URL. The whole document
 - [Progress](https://vue3-carousel.ismail9k.com/components/progress.md): The Progress component shows the position in the carousel as a bar that fills up toward the last slide. (added in 0.20.0)
 - [Counter](https://vue3-carousel.ismail9k.com/components/counter.md): The Counter component shows the position in the carousel as text, such as "3 / 10". (added in 0.20.0)
 
+## Examples with prompts
+
+- [Product Cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md): A row of product cards that shows more cards on wider screens, with part of the next card in view.
+- [Hero Banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md): A large banner at the top of a page that fades between a few messages, with a pause button and a position bar.
+- [Gallery with Thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md): One large photo at a time, with a counter on it and a row of small pictures below to jump between photos.
+
 ## API
 
 - [Methods](https://vue3-carousel.ismail9k.com/api/methods.md): To use the API methods, add a reference to the carousel element and then call methods from that reference.
