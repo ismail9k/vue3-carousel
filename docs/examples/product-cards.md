@@ -10,7 +10,7 @@ Use it for products, articles or any list of similar cards that people browse at
 
 Eight products with an image, name and price. The number of cards follows the width of the carousel: 1.2, 2.5 or 4.
 
-<live-codes :code="examples.ProductCardsExample" mode="result" height="360px" />
+<live-codes :code="examples.ProductCardsExample" mode="result" height="360px" styles="body { margin: 0 }" />
 
 ## Parts and settings used
 
