@@ -36,9 +36,11 @@ const config: EmbedOptions['config'] = {
   },
   imports: {
     vue: 'https://cdn.jsdelivr.net/npm/vue/dist/vue.runtime.esm-browser.prod.js',
-    'vue3-carousel': 'https://cdn.jsdelivr.net/npm/vue3-carousel/dist/carousel.mjs',
+    // Browsers keep these files for 7 days: after a release that new demos need, change
+    // the version range so that nobody runs them on an older copy
+    'vue3-carousel': 'https://cdn.jsdelivr.net/npm/vue3-carousel@0/dist/carousel.mjs',
     'vue3-carousel/carousel.css':
-      'https://cdn.jsdelivr.net/npm/vue3-carousel/dist/carousel.css',
+      'https://cdn.jsdelivr.net/npm/vue3-carousel@0/dist/carousel.css',
   },
 }
 
