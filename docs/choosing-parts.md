@@ -29,8 +29,8 @@ const settings = {
   // Based on the carousel's own width, so it fits any layout
   breakpointMode: 'carousel',
   breakpoints: {
-    600: { itemsToShow: 2 },
-    960: { itemsToShow: 3 },
+    600: { itemsToShow: 2, itemsToScroll: 2 },
+    960: { itemsToShow: 3, itemsToScroll: 3 },
   },
   i18n: { ariaGallery: 'Featured items' },
 }
@@ -43,7 +43,7 @@ const settings = {
     </Slide>
     <template #addons>
       <CarouselNavigation />
-      <CarouselPagination />
+      <CarouselPagination paginate-by-items-to-show />
     </template>
   </Carousel>
 </template>
@@ -63,7 +63,7 @@ const settings = {
 | Fade instead of slide         | `slideEffect: 'fade'`                           | Shows one slide at a time                                                                                             |
 | Continuous ticker             | `marquee`, `marqueeSpeed`                       | Never stops on a slide, so parts render nothing. Set `pauseAutoplayOnHover` to stop it under the pointer               |
 | Several slides per view       | `itemsToShow`, `gap`, [`breakpoints`](/config)  | A fraction such as `1.2` shows part of the next slide. `breakpointMode: 'carousel'` measures the carousel, not the window |
-| Move several slides at once   | `itemsToScroll`                                 |                                                                                                                      |
+| Move a page at a time         | `itemsToScroll`                                 | Set it to the whole slides in view, also in `breakpoints`. With 1, the last presses of Next select a slide that is already visible, so nothing moves |
 | Vertical                      | `dir: 'ttb'` and `height`                       | A number for `height` is required                                                                                     |
 | Right-to-left                 | `dir: 'rtl'`                                    | Buttons, dots, thumbnails and the bar follow it                                                                       |
 | Mouse wheel                   | [`mouseWheel`](/config)                         |                                                                                                                      |
