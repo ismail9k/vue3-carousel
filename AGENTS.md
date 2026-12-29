@@ -71,7 +71,12 @@ The library follows a provider/inject pattern for component communication:
 
 3. **Navigation Component** - Optional prev/next buttons
 4. **Pagination Component** - Optional page indicators
-5. **ARIA Component** - Accessibility live region announcements
+5. **Thumbnails Component** - Optional row of buttons, one per slide, that keeps the current one in view
+6. **Autoplay Component** - Optional timer with a play/pause button; an alternative to the `autoplay` prop, never combined with it
+7. **Progress and Counter Components** - Optional position as a bar and as text
+8. **ARIA Component** - Accessibility live region announcements, quiet while the Autoplay component runs
+
+Navigation, Pagination, Thumbnails, Autoplay, Progress and Counter are "parts". Each finds its carousel with `useCarouselContext()` (the `carousel` prop, else injection) and renders nothing while the carousel is locked or a marquee.
 
 #### Slide Registry Pattern
 
@@ -126,9 +131,14 @@ src/
 │   ├── Slide/          # Slide wrapper component
 │   ├── Navigation/     # Navigation buttons
 │   ├── Pagination/     # Page indicators
+│   ├── Thumbnails/     # One button per slide
+│   ├── Autoplay/       # Timer with a play/pause button
+│   ├── Progress/       # Position as a bar
+│   ├── Counter/        # Position as text
 │   ├── ARIA/           # Accessibility announcements
 │   └── Icon/           # Icon component
 ├── composables/        # Reusable Vue composition functions
+│   ├── useCarouselContext.ts # Finds the carousel a part belongs to
 │   ├── useDrag.ts     # Mouse/touch drag handling
 │   ├── useWheel.ts    # Mouse wheel navigation
 │   └── useHover.ts    # Hover state tracking

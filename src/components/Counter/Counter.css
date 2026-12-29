@@ -1,0 +1,19 @@
+:root {
+  --vc-counter-background: transparent;
+  --vc-counter-color: var(--vc-clr-primary);
+}
+
+.carousel__counter {
+  background: var(--vc-counter-background);
+  color: var(--vc-counter-color);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  width: fit-content;
+}
+
+.carousel .carousel__counter {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  pointer-events: none;
+  position: absolute;
+}

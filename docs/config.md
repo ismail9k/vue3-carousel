@@ -100,7 +100,7 @@ These props control how users can interact with the carousel:
 </template>
 ```
 
-- **`autoplay`**: Automatically advances slides after the specified interval (in milliseconds).
+- **`autoplay`**: Automatically advances slides after the specified interval (in milliseconds). It has no control for the visitor; use the [Autoplay component](/components/autoplay) when the carousel needs a pause button. Do not use both.
   - Set to 0 to disable autoplay: `:autoplay="0"`
   
 - **`pauseAutoplayOnHover`**: When `true`, pauses autoplay while mouse is over the carousel.
@@ -368,11 +368,15 @@ Available keys:
 | `ariaGallery`         | "Gallery {id}"                         | Carousel aria-label. Prefer a meaningful name; `{id}` is an instance id.   |
 | `ariaNavigateToSlide` | "Navigate to slide {slideNumber}"      | Sets title and aria-label for pagination buttons to select a slide.        |
 | `ariaNextSlide`       | "Navigate to next slide"               | Sets title and aria-label for the "Next" navigation button.                |
+| `ariaPauseAutoplay`   | "Pause automatic slides"               | Sets title and aria-label for the Autoplay button while playing.           |
+| `ariaPlayAutoplay`    | "Play automatic slides"                | Sets title and aria-label for the Autoplay button while paused.            |
 | `ariaPreviousSlide`   | "Navigate to previous slide"           | Sets title and aria-label for the "Previous" navigation button.            |
 | `iconArrowDown`       | "Arrow pointing downwards"             | Sets title and aria-label for the downward-pointing arrow SVG icon.        |
 | `iconArrowLeft`       | "Arrow pointing to the left"           | Sets title and aria-label for the left-pointing arrow SVG icon.            |
 | `iconArrowRight`      | "Arrow pointing to the right"          | Sets title and aria-label for the right-pointing arrow SVG icon.           |
 | `iconArrowUp`         | "Arrow pointing upwards"               | Sets title and aria-label for the upward-pointing arrow SVG icon.          |
+| `iconPause`           | "Pause"                                | Sets title and aria-label for the pause SVG icon.                          |
+| `iconPlay`            | "Play"                                 | Sets title and aria-label for the play SVG icon.                           |
 | `itemXofY`            | "Item {currentSlide} of {slidesCount}" | Provides screen readers with the current slide's position in the sequence. |
 
 If you translate `ariaGallery`, keep `{id}` in it, or give each carousel its own label. If a page mounts several Vue apps, also set `app.config.idPrefix` per app. A meaningful label per carousel is best for screen-reader users.

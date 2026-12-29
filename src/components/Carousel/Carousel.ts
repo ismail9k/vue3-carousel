@@ -1406,11 +1406,18 @@ export const Carousel = defineComponent({
 
     const nav: CarouselNav = { slideTo, next, prev }
 
+    // Reported by the Autoplay part, so the live region stays quiet meanwhile
+    const isAutoplaying = ref(false)
+    const setAutoplaying = (value: boolean): void => {
+      isAutoplaying.value = value
+    }
+
     const provided: InjectedCarousel = reactive({
       activeSlide: activeSlideIndex,
       allSlidesFit,
       config,
       currentSlide: currentSlideIndex,
+      isAutoplaying,
       isMarquee,
       isSliding,
       isNative,
@@ -1421,6 +1428,7 @@ export const Carousel = defineComponent({
       minSlide: minSlideIndex,
       nav,
       normalizedDir,
+      setAutoplaying,
       slideRegistry,
       slideSize,
       slides,

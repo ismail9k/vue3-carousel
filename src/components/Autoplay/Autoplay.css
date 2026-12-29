@@ -1,0 +1,26 @@
+:root {
+  --vc-autoplay-background: transparent;
+  --vc-autoplay-color: var(--vc-clr-primary);
+  --vc-autoplay-size: 30px;
+}
+
+.carousel__autoplay {
+  align-items: center;
+  background: var(--vc-autoplay-background);
+  border: 0;
+  color: var(--vc-autoplay-color);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--vc-autoplay-size);
+  height: var(--vc-autoplay-size);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: var(--vc-autoplay-size);
+}
+
+.carousel .carousel__autoplay {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  position: absolute;
+}

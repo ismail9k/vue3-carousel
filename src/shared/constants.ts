@@ -25,11 +25,15 @@ export const I18N_DEFAULT_CONFIG = {
   ariaNavigateToPage: 'Navigate to page {slideNumber}',
   ariaNavigateToSlide: 'Navigate to slide {slideNumber}',
   ariaNextSlide: 'Navigate to next slide',
+  ariaPauseAutoplay: 'Pause automatic slides',
+  ariaPlayAutoplay: 'Play automatic slides',
   ariaPreviousSlide: 'Navigate to previous slide',
   iconArrowDown: 'Arrow pointing downwards',
   iconArrowLeft: 'Arrow pointing to the left',
   iconArrowRight: 'Arrow pointing to the right',
   iconArrowUp: 'Arrow pointing upwards',
+  iconPause: 'Pause',
+  iconPlay: 'Play',
   itemXofY: 'Item {currentSlide} of {slidesCount}',
 } as const
 

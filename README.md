@@ -77,6 +77,11 @@ Visit our [documentation website](https://vue3-carousel.ismail9k.com/) for detai
 - [Slide Component](https://vue3-carousel.ismail9k.com/components/slide)
 - [Navigation Component](https://vue3-carousel.ismail9k.com/components/navigation)
 - [Pagination Component](https://vue3-carousel.ismail9k.com/components/pagination)
+- [Thumbnails Component](https://vue3-carousel.ismail9k.com/components/thumbnails)
+- [Autoplay Component](https://vue3-carousel.ismail9k.com/components/autoplay)
+- [Progress Component](https://vue3-carousel.ismail9k.com/components/progress)
+- [Counter Component](https://vue3-carousel.ismail9k.com/components/counter)
+- [Choosing Parts](https://vue3-carousel.ismail9k.com/choosing-parts)
 
 ## 💚 Nuxt Module
 

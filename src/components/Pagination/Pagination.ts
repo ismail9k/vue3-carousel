@@ -1,6 +1,7 @@
-import { defineComponent, h, inject, PropType, VNode } from 'vue'
+import { defineComponent, h, PropType, VNode } from 'vue'
 
-import { DEFAULT_CLASS_PREFIX, injectCarousel } from '@/shared'
+import { useCarouselContext } from '@/composables'
+import { DEFAULT_CLASS_PREFIX } from '@/shared'
 import {
   getNumberInRange,
   getSnapAlignOffset,
@@ -24,20 +25,11 @@ export const Pagination = defineComponent<PaginationProps>({
     },
   },
   setup(props) {
-    const injectedCarousel = inject(injectCarousel, null)
+    const getCarousel = useCarouselContext(props, 'pagination')
 
     return () => {
-      const carousel = props.carousel ?? injectedCarousel
+      const carousel = getCarousel()
       if (!carousel) {
-        console.warn(
-          '[vue3-carousel]: A carousel component must be provided for the pagination component to display'
-        )
-        return ''
-      }
-      if (carousel.isMarquee) {
-        return ''
-      }
-      if (carousel.isLocked) {
         return ''
       }
       const itemsToShow = Number(carousel.config.itemsToShow)
