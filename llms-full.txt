@@ -362,6 +362,7 @@ Pass an object to `nativeCss` to let the browser draw the controls with CSS, wit
 - Supported in Chrome and Edge 135+. Other browsers draw nothing for these options, so keep `Navigation` and `Pagination` in the `addons` slot as a fallback: the stylesheet hides them wherever the CSS controls are supported, and shows them everywhere else.
 - The controls reuse the `--vc-nav-*` and `--vc-pgn-*` variables. The button glyphs come from `--vc-native-prev-icon` and `--vc-native-next-icon` (any CSS `content` value), since a pseudo-element cannot render the `Navigation` slots or icons.
 - The accessible names come from `i18n` (`ariaPreviousSlide`, `ariaNextSlide`, `ariaNavigateToSlide`).
+- A carousel locked by `disableWhenSlidesFit` draws no CSS controls, the same as `Navigation` and `Pagination`.
 - The browser decides how far a button scrolls (about one viewport, then it snaps), so `itemsToScroll` does not apply to the CSS buttons, and there is always one marker per slide (`paginateByItemsToShow` is a `Pagination` prop).
 - `v-model`, the current slide and the slide events keep following the scroll position. The exposed `nativeControls` reports which CSS controls are on, and the root element gets the `has-native-navigation` and `has-native-pagination` classes.
 
