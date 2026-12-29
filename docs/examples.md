@@ -2,6 +2,13 @@
 
 This page showcases examples of the carousel component with live demos. Explore different configurations from basic to advanced, and use the provided code samples as starting points for your own implementations.
 
+## Examples with prompts
+
+Each of these has its own page with the parts it uses, the full code and a prompt you can paste into a coding agent.
+
+- [Product cards](/examples/product-cards): a row of cards that shows more on wider screens
+- [Hero banner](/examples/hero-banner): large messages that fade on a timer, with a pause button
+- [Gallery with thumbnails](/examples/gallery-thumbnails): one large photo with small pictures to jump between
 
 ## Basic
 

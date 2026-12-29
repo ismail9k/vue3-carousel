@@ -91,6 +91,16 @@ describe('toAgentMarkdown', () => {
     expect(out).toBe('## Basic\n\n```vue\n<template>\n  <Carousel />\n</template>\n```\n')
   })
 
+  it('drops a result-only embed so code is not repeated', () => {
+    const embed = (mode: string) =>
+      `<live-codes :code="examples.BasicExample" mode="${mode}" height="420px" />`
+    const out = toAgentMarkdown(
+      `## Demo\n\nThree cards.\n\n${embed('result')}\n\n## Code\n\n${embed('codeblock')}\n`,
+      { siteUrl, resolveExample: () => '<template />' }
+    )
+    expect(out).toBe('## Demo\n\nThree cards.\n\n## Code\n\n```vue\n<template />\n```\n')
+  })
+
   it('removes a live-codes embed whose example is unknown and does not throw', () => {
     const out = toAgentMarkdown(
       '## Gallery\n\n<live-codes :code="examples.NopeExample" height="455px" />\n\nText',

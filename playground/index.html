@@ -6,8 +6,10 @@
   <title>Vue3 Carousel playground</title>
   <script type="module">
     import { createApp } from 'vue'
-    import App from './App.vue'
+    import { loadExample } from './example.ts'
 
+    // App.vue brings page styles, so it loads only when no example is asked for
+    const App = (await loadExample()) ?? (await import('./App.vue')).default
     createApp(App).mount('#app')
   </script>
 </head>

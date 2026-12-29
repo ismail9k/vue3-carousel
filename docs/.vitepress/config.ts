@@ -26,6 +26,14 @@ const sidebar = [
     ],
   },
   {
+    text: 'Examples with prompts',
+    items: [
+      { text: 'Product Cards', link: '/examples/product-cards' },
+      { text: 'Hero Banner', link: '/examples/hero-banner' },
+      { text: 'Gallery with Thumbnails', link: '/examples/gallery-thumbnails' },
+    ],
+  },
+  {
     text: 'API',
     items: [
       { text: 'Methods', link: '/api/methods' },
