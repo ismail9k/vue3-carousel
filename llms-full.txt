@@ -55,6 +55,116 @@ const carouselConfig = {
 
 ---
 
+# Choosing Parts
+
+Source: https://vue3-carousel.ismail9k.com/choosing-parts.md
+
+Pick the parts and settings a use case needs, and combine them instead of writing carousel logic by hand.
+
+`Carousel` and `Slide` are the base of every carousel. **Parts** are optional components placed in the `addons` slot. **Settings** are props on `Carousel`.
+
+## Starter
+
+A complete component to build from. Remove what the use case does not need.
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import {
+  Carousel,
+  Navigation as CarouselNavigation,
+  Pagination as CarouselPagination,
+  Slide,
+} from 'vue3-carousel'
+
+defineProps({
+  items: { type: Array, required: true }, // [{ id, title }]
+})
+
+const settings = {
+  itemsToShow: 1,
+  gap: 16,
+  snapAlign: 'start',
+  // Based on the carousel's own width, so it fits any layout
+  breakpointMode: 'carousel',
+  breakpoints: {
+    600: { itemsToShow: 2, itemsToScroll: 2 },
+    960: { itemsToShow: 3, itemsToScroll: 3 },
+  },
+  i18n: { ariaGallery: 'Featured items' },
+}
+</script>
+
+<template>
+  <Carousel v-bind="settings">
+    <Slide v-for="item in items" :key="item.id">
+      <h3>{{ item.title }}</h3>
+    </Slide>
+    <template #addons>
+      <CarouselNavigation />
+      <CarouselPagination paginate-by-items-to-show />
+    </template>
+  </Carousel>
+</template>
+```
+
+## From need to part or setting
+
+| Need                          | Use                                             | Notes                                                                                                                |
+| ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Previous and next buttons     | [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md)          | `prev` and `next` slots replace the icons                                                                             |
+| Dots                          | [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md)          | `paginate-by-items-to-show` gives one dot per page                                                                    |
+| Pictures to jump between slides | [`Thumbnails`](https://vue3-carousel.ismail9k.com/components/thumbnails.md)        | Place it after the carousel                                                                                           |
+| Position as text              | [`Counter`](https://vue3-carousel.ismail9k.com/components/counter.md)                | The slot changes the wording                                                                                          |
+| Position as a bar             | [`Progress`](https://vue3-carousel.ismail9k.com/components/progress.md)              | Shows the current slide, not the time left                                                                            |
+| Advance on its own            | [`Autoplay`](https://vue3-carousel.ismail9k.com/components/autoplay.md)              | Includes the pause button, and waits on hover and focus                                                               |
+| Endless loop                  | `wrapAround`                                    | Without it, `Autoplay` pauses at the last slide                                                                       |
+| Fade instead of slide         | `slideEffect: 'fade'`                           | Shows one slide at a time                                                                                             |
+| Continuous ticker             | `marquee`, `marqueeSpeed`                       | Never stops on a slide, so parts render nothing. Set `pauseAutoplayOnHover` to stop it under the pointer               |
+| Several slides per view       | `itemsToShow`, `gap`, [`breakpoints`](https://vue3-carousel.ismail9k.com/config.md)  | A fraction such as `1.2` shows part of the next slide. `breakpointMode: 'carousel'` measures the carousel, not the window |
+| Move a page at a time         | `itemsToScroll`                                 | Set it to the whole slides in view, also in `breakpoints`. With 1, the last presses of Next select a slide that is already visible, so nothing moves |
+| Vertical                      | `dir: 'ttb'` and `height`                       | A number for `height` is required                                                                                     |
+| Right-to-left                 | `dir: 'rtl'`                                    | Buttons, dots, thumbnails and the bar follow it                                                                       |
+| Mouse wheel                   | [`mouseWheel`](https://vue3-carousel.ismail9k.com/config.md)                         |                                                                                                                      |
+| Browser scrolling             | [`nativeCss`](https://vue3-carousel.ismail9k.com/config.md)                          | Turns off `wrapAround`, fade and mouse drag                                                                           |
+| Slides of different heights   | `adaptiveHeight`                                |                                                                                                                      |
+| Nothing to scroll             | `disableWhenSlidesFit`                          | Hides the parts when every slide fits                                                                                 |
+| Two carousels in sync         | The same `v-model` on both                      | For a row of small pictures, `Thumbnails` is simpler                                                                  |
+| A button of your own          | `next()`, `prev()`, `slideTo()`                 | See [methods](https://vue3-carousel.ismail9k.com/api/methods.md)                                                                                           |
+
+All settings are in the [configuration](https://vue3-carousel.ismail9k.com/config.md).
+
+## Placing a part outside the carousel
+
+A part inside the `addons` slot finds its carousel by itself. Anywhere else, give it the carousel through a template ref:
+
+```vue
+<script setup>
+import { Carousel, Counter as CarouselCounter, Slide } from 'vue3-carousel'
+import { ref } from 'vue'
+
+const carousel = ref()
+</script>
+
+<template>
+  <CarouselCounter :carousel="carousel" />
+  <Carousel ref="carousel">
+    <Slide v-for="slide in 5" :key="slide">{{ slide }}</Slide>
+  </Carousel>
+</template>
+```
+
+## Rules
+
+- Import `vue3-carousel/carousel.css` once.
+- Put parts in the `addons` slot, or pass them the `carousel` prop.
+- Do not combine `Autoplay` with the carousel's `autoplay` prop. They are two timers for the same job.
+- Do not write timers, transforms, scroll handling or slide index math. A part or a setting already does it.
+- Give every carousel a meaningful name with `i18n: { ariaGallery: '...' }`.
+- Style the parts with their `--vc-*` variables. Black is the default color, so set them on a dark background.
+
+---
+
 # Configuration
 
 Source: https://vue3-carousel.ismail9k.com/config.md
@@ -155,7 +265,7 @@ These props control how users can interact with the carousel:
 </template>
 ```
 
-- **`autoplay`**: Automatically advances slides after the specified interval (in milliseconds).
+- **`autoplay`**: Automatically advances slides after the specified interval (in milliseconds). It has no control for the visitor; use the [Autoplay component](https://vue3-carousel.ismail9k.com/components/autoplay.md) when the carousel needs a pause button. Do not use both.
   - Set to 0 to disable autoplay: `:autoplay="0"`
   
 - **`pauseAutoplayOnHover`**: When `true`, pauses autoplay while mouse is over the carousel.
@@ -423,11 +533,15 @@ Available keys:
 | `ariaGallery`         | "Gallery {id}"                         | Carousel aria-label. Prefer a meaningful name; `{id}` is an instance id.   |
 | `ariaNavigateToSlide` | "Navigate to slide {slideNumber}"      | Sets title and aria-label for pagination buttons to select a slide.        |
 | `ariaNextSlide`       | "Navigate to next slide"               | Sets title and aria-label for the "Next" navigation button.                |
+| `ariaPauseAutoplay`   | "Pause automatic slides"               | Sets title and aria-label for the Autoplay button while playing.           |
+| `ariaPlayAutoplay`    | "Play automatic slides"                | Sets title and aria-label for the Autoplay button while paused.            |
 | `ariaPreviousSlide`   | "Navigate to previous slide"           | Sets title and aria-label for the "Previous" navigation button.            |
 | `iconArrowDown`       | "Arrow pointing downwards"             | Sets title and aria-label for the downward-pointing arrow SVG icon.        |
 | `iconArrowLeft`       | "Arrow pointing to the left"           | Sets title and aria-label for the left-pointing arrow SVG icon.            |
 | `iconArrowRight`      | "Arrow pointing to the right"          | Sets title and aria-label for the right-pointing arrow SVG icon.           |
 | `iconArrowUp`         | "Arrow pointing upwards"               | Sets title and aria-label for the upward-pointing arrow SVG icon.          |
+| `iconPause`           | "Pause"                                | Sets title and aria-label for the pause SVG icon.                          |
+| `iconPlay`            | "Play"                                 | Sets title and aria-label for the play SVG icon.                           |
 | `itemXofY`            | "Item {currentSlide} of {slidesCount}" | Provides screen readers with the current slide's position in the sequence. |
 
 If you translate `ariaGallery`, keep `{id}` in it, or give each carousel its own label. If a page mounts several Vue apps, also set `app.config.idPrefix` per app. A meaningful label per carousel is best for screen-reader users.
@@ -1271,7 +1385,7 @@ The Carousel component provides several CSS classes that you can use for styling
 
 ### Class prefix (added in 0.19.0)
 
-Every class above (and the ones from Slide, Navigation and Pagination) starts with `carousel`. If that name collides with another stylesheet or script on your page, set `classPrefix` and every class is renamed, e.g. `classPrefix="vc"` renders `vc`, `vc__track`, `vc__slide--active`. The `is-*` state classes are unchanged.
+Every class above (and the ones from Slide and every part, such as Navigation and Thumbnails) starts with `carousel`. If that name collides with another stylesheet or script on your page, set `classPrefix` and every class is renamed, e.g. `classPrefix="vc"` renders `vc`, `vc__track`, `vc__slide--active`. The `is-*` state classes are unchanged.
 
 The bundled `carousel.css` targets the default prefix, so with a custom prefix the carousel is unstyled until you load a copy with `.carousel` replaced by `.<prefix>` (the `is-*` and `--vc-*` names are unaffected), or write your own styles for the prefixed classes. For example, for `classPrefix="vc"`: `sed 's/\.carousel/.vc/g' node_modules/vue3-carousel/dist/carousel.css > src/vc-carousel.css`, then import that file instead of `vue3-carousel/carousel.css`.
 
@@ -1623,6 +1737,327 @@ There are two ways to customize the pagination appearance:
 
 ---
 
+# Thumbnails Component
+
+Source: https://vue3-carousel.ismail9k.com/components/thumbnails.md
+
+The Thumbnails component renders a row of buttons, one per slide, that open their slide and keep the current one in view. (added in 0.20.0)
+
+## Basic Usage
+
+Place it after the carousel and connect the two with a template ref. Inside a carousel with a fixed `height` there is no room for it.
+
+```vue {6,13,17,22-26}
+<script setup>
+import 'vue3-carousel/carousel.css'
+import {
+  Carousel,
+  Slide,
+  Thumbnails as CarouselThumbnails,
+} from 'vue3-carousel'
+import { ref } from 'vue'
+
+defineProps({
+  photos: { type: Array, required: true }, // [{ id, url, alt }]
+})
+const carousel = ref()
+</script>
+
+<template>
+  <Carousel ref="carousel" :height="400">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+  </Carousel>
+  <CarouselThumbnails :carousel="carousel">
+    <template #default="{ index }">
+      <img :src="photos[index].url" alt="" />
+    </template>
+  </CarouselThumbnails>
+</template>
+```
+
+## Props
+
+| Prop       | Type   | Default | Description                                                                          |
+| ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
+| `carousel` | Object | -       | The carousel to control. Not needed when the component is inside the `addons` slot. |
+
+The component renders nothing without slides, while the carousel is locked by [`disableWhenSlidesFit`](https://vue3-carousel.ismail9k.com/config.md#advanced-options), and for a marquee.
+
+## Slot
+
+The default slot is the content of each button. Without it, a button shows its slide number.
+
+| Slot prop  | Type    | Description                          |
+| ---------- | ------- | ------------------------------------ |
+| `index`    | Number  | The slide's index, counted from 0    |
+| `isActive` | Boolean | Whether this is the current slide    |
+
+## Styling
+
+With a custom [`classPrefix`](https://vue3-carousel.ismail9k.com/components/carousel.md#class-prefix), `carousel` in the class names below is replaced by the prefix.
+
+| Class                                  | Element                       |
+| -------------------------------------- | ----------------------------- |
+| `.carousel__thumbnails`                | The scrolling list            |
+| `.carousel__thumbnails-item`           | One list item                 |
+| `.carousel__thumbnails-button`         | The button                    |
+| `.carousel__thumbnails-button--active` | The button of the current slide |
+
+### CSS Custom Properties
+
+| Variable                  | Default Value           | Description                                  |
+| ------------------------- | ----------------------- | -------------------------------------------- |
+| `--vc-thumb-active-color` | `var(--vc-clr-primary)` | Border of the current one, and focus outline |
+| `--vc-thumb-gap`          | `8px`                   | Gap between thumbnails                       |
+| `--vc-thumb-size`         | `80px`                  | Width of a thumbnail                         |
+
+Placed outside the carousel, the component does not inherit variables set on `.carousel`. Set them on `.carousel__thumbnails` or on a shared parent.
+
+Beside a vertical carousel, give the list a `max-height` in pixels, such as the carousel's height. Without one it grows to fit every thumbnail instead of scrolling.
+
+## Accessibility
+
+- Each button is labelled "Navigate to slide 3" and the current one has `aria-current`. Change the label with [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n).
+- Give images inside the buttons an empty `alt`, because the button already has a label.
+- Only the row scrolls to keep the current thumbnail in view, never the page. It jumps instead of scrolling smoothly for visitors who prefer reduced motion.
+
+---
+
+# Autoplay Component
+
+Source: https://vue3-carousel.ismail9k.com/components/autoplay.md
+
+The Autoplay component advances the carousel on a timer and gives visitors a button to pause it. (added in 0.20.0)
+
+## Basic Usage
+
+```vue {4,16}
+<script setup>
+import 'vue3-carousel/carousel.css'
+import {
+  Autoplay as CarouselAutoplay,
+  Carousel,
+  Slide,
+} from 'vue3-carousel'
+</script>
+
+<template>
+  <Carousel wrap-around>
+    <Slide v-for="slide in 5" :key="slide">
+      <!-- slide content -->
+    </Slide>
+    <template #addons>
+      <CarouselAutoplay :delay="4000" />
+    </template>
+  </Carousel>
+</template>
+```
+
+::: warning
+Do not set the carousel's [`autoplay`](https://vue3-carousel.ismail9k.com/config.md) prop as well. The component then warns, renders nothing and leaves the timer to the prop.
+:::
+
+## Props
+
+| Prop       | Type   | Default | Description                                                                           |
+| ---------- | ------ | ------- | ------------------------------------------------------------------------------------- |
+| `delay`    | Number | 5000    | Time each slide stays, in milliseconds. Any slide change starts the full delay again. |
+| `carousel` | Object | -       | The carousel to control, when the component is [placed outside it](https://vue3-carousel.ismail9k.com/choosing-parts.md#placing-a-part-outside-the-carousel). |
+
+The component renders nothing while the carousel is locked by [`disableWhenSlidesFit`](https://vue3-carousel.ismail9k.com/config.md#advanced-options) or is a marquee.
+
+## Playing and holding
+
+**Playing or paused** is what the visitor chose with the button. The icon and the label follow it.
+
+**Holding** is temporary. While playing, the timer waits, without changing the button, as long as:
+
+- the mouse pointer is over the carousel
+- keyboard focus is inside the carousel
+- a finger or mouse button is held down on the carousel
+- the page is hidden, such as in a background tab
+
+When the reason ends, a full delay starts again. Pressing Play starts the timer at once, even though the pointer or focus is still on the button.
+
+The component starts paused for visitors who prefer reduced motion. They can still press Play.
+
+Without [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md) it pauses at the last slide. Pressing Play there starts again from the first slide.
+
+## Slot
+
+The default slot replaces the button's content. It renders inside the button, so it must not contain another button.
+
+| Slot prop   | Type     | Description                                                             |
+| ----------- | -------- | ----------------------------------------------------------------------- |
+| `isPlaying` | Boolean  | Whether the visitor's choice is playing. It stays `true` while holding. |
+| `toggle`    | Function | Switches between playing and paused. The button already calls it on click. |
+
+```vue
+<CarouselAutoplay>
+  <template #default="{ isPlaying }">{{ isPlaying ? 'Pause' : 'Play' }}</template>
+</CarouselAutoplay>
+```
+
+## Styling
+
+With a custom [`classPrefix`](https://vue3-carousel.ismail9k.com/components/carousel.md#class-prefix), `carousel` in the class names below is replaced by the prefix.
+
+| Class                         | Applied                                      |
+| ----------------------------- | -------------------------------------------- |
+| `.carousel__autoplay`          | Always                                       |
+| `.carousel__autoplay--playing` | While playing, including while holding       |
+| `.carousel__autoplay--holding` | While playing but waiting for the hold to end |
+
+### CSS Custom Properties
+
+| Variable                   | Default Value           | Description                                                             |
+| -------------------------- | ----------------------- | ----------------------------------------------------------------------- |
+| `--vc-autoplay-background` | `transparent`           | Button background                                                       |
+| `--vc-autoplay-color`      | `var(--vc-clr-primary)` | Button color                                                            |
+| `--vc-autoplay-size`       | `30px`                  | Button width and height                                                 |
+| `--vc-autoplay-delay`      | -                       | Set by the component to `delay`, so your CSS can time an animation with it |
+
+Inside the carousel the button sits at the bottom, on the side where reading starts. Outside, it follows the page layout.
+
+## Accessibility
+
+- The button's label names what it will do: "Pause automatic slides" or "Play automatic slides". Change it with [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n).
+- Slide changes are not announced to screen readers while the timer runs. They are announced again when it is paused or holding.
+
+---
+
+# Progress Component
+
+Source: https://vue3-carousel.ismail9k.com/components/progress.md
+
+The Progress component shows the position in the carousel as a bar that fills up toward the last slide. (added in 0.20.0)
+
+It shows which slide is current, not the time left until the next one.
+
+## Basic Usage
+
+```vue {5,16}
+<script setup>
+import 'vue3-carousel/carousel.css'
+import {
+  Carousel,
+  Progress as CarouselProgress,
+  Slide,
+} from 'vue3-carousel'
+</script>
+
+<template>
+  <Carousel>
+    <Slide v-for="slide in 10" :key="slide">
+      <!-- slide content -->
+    </Slide>
+    <template #addons>
+      <CarouselProgress />
+    </template>
+  </Carousel>
+</template>
+```
+
+## Props
+
+| Prop       | Type   | Default | Description                                                                                                             |
+| ---------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `carousel` | Object | -       | The carousel to follow, when the component is [placed outside it](https://vue3-carousel.ismail9k.com/choosing-parts.md#placing-a-part-outside-the-carousel). |
+
+The component renders nothing without slides, while the carousel is locked by [`disableWhenSlidesFit`](https://vue3-carousel.ismail9k.com/config.md#advanced-options), and for a marquee.
+
+## Styling
+
+With a custom [`classPrefix`](https://vue3-carousel.ismail9k.com/components/carousel.md#class-prefix), `carousel` in `.carousel__progress` and `.carousel__progress-bar` is replaced by the prefix.
+
+| Variable                   | Default Value             | Description                                                    |
+| -------------------------- | ------------------------- | -------------------------------------------------------------- |
+| `--vc-progress-background` | `var(--vc-clr-secondary)` | Color of the empty part                                        |
+| `--vc-progress-color`      | `var(--vc-clr-primary)`   | Color of the filled part                                       |
+| `--vc-progress-height`     | `4px`                     | Thickness of the bar                                           |
+| `--vc-progress`            | -                         | Set by the component on the bar, from 0 to 1                   |
+
+Inside the carousel the bar runs along the bottom edge, or along the side of a vertical carousel. Outside, it takes the width of its parent. A vertical bar takes the height of its parent or flex row, and is at least 100px tall. It fills in the carousel's direction, including right-to-left and bottom-to-top.
+
+## Accessibility
+
+- The bar is hidden from screen readers, because the carousel already announces the current slide.
+- It does not animate for visitors who prefer reduced motion.
+
+---
+
+# Counter Component
+
+Source: https://vue3-carousel.ismail9k.com/components/counter.md
+
+The Counter component shows the position in the carousel as text, such as "3 / 10". (added in 0.20.0)
+
+## Basic Usage
+
+```vue {5,16}
+<script setup>
+import 'vue3-carousel/carousel.css'
+import {
+  Carousel,
+  Counter as CarouselCounter,
+  Slide,
+} from 'vue3-carousel'
+</script>
+
+<template>
+  <Carousel>
+    <Slide v-for="slide in 10" :key="slide">
+      <!-- slide content -->
+    </Slide>
+    <template #addons>
+      <CarouselCounter />
+    </template>
+  </Carousel>
+</template>
+```
+
+## Props
+
+| Prop       | Type   | Default | Description                                                                                                             |
+| ---------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `carousel` | Object | -       | The carousel to follow, when the component is [placed outside it](https://vue3-carousel.ismail9k.com/choosing-parts.md#placing-a-part-outside-the-carousel). |
+
+The component renders nothing without slides, while the carousel is locked by [`disableWhenSlidesFit`](https://vue3-carousel.ismail9k.com/config.md#advanced-options), and for a marquee.
+
+## Slot
+
+The default slot replaces the text.
+
+| Slot prop | Type   | Description                        |
+| --------- | ------ | ---------------------------------- |
+| `current` | Number | The current slide, counted from 1  |
+| `total`   | Number | The number of slides               |
+
+```vue
+<CarouselCounter>
+  <template #default="{ current, total }">Photo {{ current }} of {{ total }}</template>
+</CarouselCounter>
+```
+
+## Styling
+
+With a custom [`classPrefix`](https://vue3-carousel.ismail9k.com/components/carousel.md#class-prefix), `.carousel__counter` starts with the prefix instead.
+
+| Variable                  | Default Value           | Description     |
+| ------------------------- | ----------------------- | --------------- |
+| `--vc-counter-background` | `transparent`           | Text background |
+| `--vc-counter-color`      | `var(--vc-clr-primary)` | Text color      |
+
+Inside the carousel the counter sits at the top, on the side where reading ends. Outside, it follows the page layout.
+
+## Accessibility
+
+The counter is hidden from screen readers, because the carousel already announces the current slide.
+
+---
+
 # Methods
 
 Source: https://vue3-carousel.ismail9k.com/api/methods.md
@@ -1713,6 +2148,7 @@ if (myCarousel.currentSlide === 10) {
 |----------------|---------------------------------------------------------------------------------------------------|
 | `currentSlide` | current slide index                                                                               |
 | `activeSlide`  | current slide index even while dragging                                                           |
+| `isAutoplaying` | `true` while the [Autoplay component](https://vue3-carousel.ismail9k.com/components/autoplay.md) is advancing slides, so not while it is paused or holding (added in 0.20.0) |
 | `isSliding`    | if the slider is dragging                                                                         |
 | `isVertical`   | if the slider is vertical                                                                         |
 | `isNative`     | if the carousel runs in native CSS mode (`nativeCss` and browser support)                         |
@@ -1727,7 +2163,7 @@ if (myCarousel.currentSlide === 10) {
 | `viewport`     | the viewport element                                                                              |
 | `visibleRange` | an object with {min, max} properties min being the lowest visible slide index and max the highest |
 | `allSlidesFit` | `true` when every slide (plus the leading `edgeSpacing`) fits in the viewport without `wrapAround`; always `false` with `wrapAround`, with no slides, with `slideEffect: 'fade'` and more than one slide, and in `'auto'` mode before the viewport is measured |
-| `isLocked`     | `true` while `disableWhenSlidesFit` is on and `allSlidesFit` holds; Navigation and Pagination render nothing |
+| `isLocked`     | `true` while `disableWhenSlidesFit` is on and `allSlidesFit` holds; Navigation, Pagination and the other parts render nothing |
 
 ---
 
