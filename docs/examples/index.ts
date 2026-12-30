@@ -10,6 +10,8 @@ import BreakpointsExampleRaw from './ExampleBreakpoints.vue?raw'
 // @ts-ignore
 import CardDeckExampleRaw from './ExampleCardDeck.vue?raw'
 // @ts-ignore
+import CardShelvesExampleRaw from './ExampleCardShelves.vue?raw'
+// @ts-ignore
 import CustomNavigationExampleRaw from './ExampleCustomNavigation.vue?raw'
 // @ts-ignore
 import GalleryExampleRaw from './ExampleGallery.vue?raw'
@@ -55,6 +57,7 @@ export const MarqueeExample = formatExample(MarqueeExampleRaw)
 export const NativeCssExample = formatExample(NativeCssExampleRaw)
 export const HeroBannerExample = formatExample(HeroBannerExampleRaw)
 export const SpotlightGalleryExample = formatExample(SpotlightGalleryExampleRaw)
+export const CardShelvesExample = formatExample(CardShelvesExampleRaw)
 export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRaw)
 export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const PolaroidStringExample = formatExample(PolaroidStringExampleRaw)
