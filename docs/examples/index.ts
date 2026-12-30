@@ -8,6 +8,8 @@ import BasicExampleRaw from './ExampleBasic.vue?raw'
 // @ts-ignore
 import BreakpointsExampleRaw from './ExampleBreakpoints.vue?raw'
 // @ts-ignore
+import CardDeckExampleRaw from './ExampleCardDeck.vue?raw'
+// @ts-ignore
 import CustomNavigationExampleRaw from './ExampleCustomNavigation.vue?raw'
 // @ts-ignore
 import GalleryExampleRaw from './ExampleGallery.vue?raw'
@@ -43,4 +45,5 @@ export const MarqueeExample = formatExample(MarqueeExampleRaw)
 export const NativeCssExample = formatExample(NativeCssExampleRaw)
 export const HeroBannerExample = formatExample(HeroBannerExampleRaw)
 export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRaw)
+export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
