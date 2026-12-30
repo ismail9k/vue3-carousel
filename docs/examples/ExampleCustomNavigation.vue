@@ -1,54 +1,77 @@
 <script setup>
 import '../../dist/carousel.css'
-import { ref } from 'vue'
 import { Carousel, Slide } from '../../dist/carousel.mjs'
+import { ref } from 'vue'
 
-const carouselRef = ref()
-const currentSlide = ref(1)
+const carousel = ref()
+const currentSlide = ref(0)
 
-const next = () => carouselRef.value.next()
-const prev = () => carouselRef.value.prev()
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
+const settings = {
   height: 200,
-  itemsToShow: 2,
-  gap: 5,
+  itemsToShow: 1,
+  i18n: { ariaGallery: 'Travel photos' },
 }
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
 </script>
 
 <template>
-  <Carousel ref="carouselRef" v-model="currentSlide" v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
+  <Carousel ref="carousel" v-model="currentSlide" v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
     </Slide>
   </Carousel>
 
-  <div>
-    <button @click="prev">Prev</button>
-    <input type="number" min="0" max="9" v-model="currentSlide" />
-    <button @click="next">Next</button>
+  <div class="controls">
+    <button type="button" :disabled="currentSlide === 0" @click="carousel.prev()">
+      Previous
+    </button>
+    <label>
+      Photo
+      <select v-model="currentSlide">
+        <option v-for="(photo, index) in photos" :key="photo.id" :value="index">
+          {{ index + 1 }}
+        </option>
+      </select>
+      of {{ photos.length }}
+    </label>
+    <button
+      type="button"
+      :disabled="currentSlide === photos.length - 1"
+      @click="carousel.next()"
+    >
+      Next
+    </button>
   </div>
 </template>
 
 <style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
+.photos img {
   border-radius: 8px;
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
+  width: 100%;
+}
+
+.controls {
+  align-items: center;
+  display: flex;
+  font-family: system-ui, sans-serif;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 12px;
 }
 </style>

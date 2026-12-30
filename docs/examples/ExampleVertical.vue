@@ -1,26 +1,42 @@
 <script setup>
 import '../../dist/carousel.css'
-import { Carousel, Slide, Pagination, Navigation } from '../../dist/carousel.mjs'
+import { Carousel, Navigation, Pagination, Slide } from '../../dist/carousel.mjs'
 
-const carouselConfig = {
+const settings = {
   dir: 'ttb',
-  wrapAround: true,
+  // A vertical carousel needs a fixed height
+  height: 400,
   itemsToShow: 2,
-  snapAlign: 'center',
-  height: '400px',
-  gap: 5,
+  gap: 8,
+  snapAlign: 'start',
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
 }
 
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
 }))
 </script>
 
 <template>
-  <Carousel v-bind="carouselConfig">
-    <Slide v-for="img in images" :key="img.id">
-      <img :src="img.url" />
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
     </Slide>
 
     <template #addons>
@@ -31,25 +47,22 @@ const images = Array.from({ length: 10 }, (_, index) => ({
 </template>
 
 <style>
-:root {
-  background-color: #242424;
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+  --vc-pgn-active-color: #fff;
+  --vc-pgn-background-color: rgb(255 255 255 / 60%);
 }
 
-.carousel {
-  --vc-pgn-background-color: rgba(255, 255, 255, 0.7);
-  --vc-pgn-active-color: rgba(255, 255, 255, 1);
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-.carousel__slide {
+.photos img {
   border-radius: 8px;
-  overflow: hidden;
-}
-
-img {
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
+  width: 100%;
 }
 </style>
