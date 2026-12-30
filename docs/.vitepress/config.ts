@@ -30,6 +30,7 @@ const sidebar = [
     items: [
       { text: 'Product Cards', link: '/examples/product-cards' },
       { text: 'Hero Banner', link: '/examples/hero-banner' },
+      { text: 'Spotlight Gallery', link: '/examples/spotlight-gallery' },
       { text: 'Gallery with Thumbnails', link: '/examples/gallery-thumbnails' },
       { text: 'Polaroid Arc', link: '/examples/polaroid-arc' },
       { text: '3D Carousel', link: '/examples/3d-carousel' },

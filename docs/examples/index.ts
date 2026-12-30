@@ -30,6 +30,8 @@ import PolaroidArcExampleRaw from './ExamplePolaroidArc.vue?raw'
 // @ts-ignore
 import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
 // @ts-ignore
+import SpotlightGalleryExampleRaw from './ExampleSpotlightGallery.vue?raw'
+// @ts-ignore
 import ThreeDCarouselExampleRaw from './ExampleThreeDCarousel.vue?raw'
 // @ts-ignore
 import VerticalExampleRaw from './ExampleVertical.vue?raw'
@@ -52,6 +54,7 @@ export const MouseWheelExample = formatExample(MouseWheelExampleRaw)
 export const MarqueeExample = formatExample(MarqueeExampleRaw)
 export const NativeCssExample = formatExample(NativeCssExampleRaw)
 export const HeroBannerExample = formatExample(HeroBannerExampleRaw)
+export const SpotlightGalleryExample = formatExample(SpotlightGalleryExampleRaw)
 export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRaw)
 export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const PolaroidStringExample = formatExample(PolaroidStringExampleRaw)
