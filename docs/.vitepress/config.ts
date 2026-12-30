@@ -31,6 +31,7 @@ const sidebar = [
       { text: 'Product Cards', link: '/examples/product-cards' },
       { text: 'Hero Banner', link: '/examples/hero-banner' },
       { text: 'Gallery with Thumbnails', link: '/examples/gallery-thumbnails' },
+      { text: 'Polaroid Arc', link: '/examples/polaroid-arc' },
       { text: '3D Carousel', link: '/examples/3d-carousel' },
       { text: 'Polaroids on a String', link: '/examples/polaroid-string' },
       { text: 'Viewfinder Flip', link: '/examples/viewfinder-flip' },

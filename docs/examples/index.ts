@@ -26,6 +26,8 @@ import NativeCssExampleRaw from './ExampleNativeCss.vue?raw'
 // @ts-ignore
 import PolaroidStringExampleRaw from './ExamplePolaroidString.vue?raw'
 // @ts-ignore
+import PolaroidArcExampleRaw from './ExamplePolaroidArc.vue?raw'
+// @ts-ignore
 import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
 // @ts-ignore
 import ThreeDCarouselExampleRaw from './ExampleThreeDCarousel.vue?raw'
@@ -54,5 +56,6 @@ export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRa
 export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const PolaroidStringExample = formatExample(PolaroidStringExampleRaw)
 export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
+export const PolaroidArcExample = formatExample(PolaroidArcExampleRaw)
 export const ViewfinderFlipExample = formatExample(ViewfinderFlipExampleRaw)
 export const ThreeDCarouselExample = formatExample(ThreeDCarouselExampleRaw)

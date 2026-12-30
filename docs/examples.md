@@ -9,6 +9,7 @@ Each of these has its own page with the parts it uses, the full code and a promp
 - [Product cards](/examples/product-cards): a row of cards that shows more on wider screens
 - [Hero banner](/examples/hero-banner): large messages that fade on a timer, with a pause button
 - [Gallery with thumbnails](/examples/gallery-thumbnails): one large photo with small pictures to jump between
+- [Polaroid arc](/examples/polaroid-arc): instant photos on a wheel that turns as you drag
 - [3D carousel](/examples/3d-carousel): a ring of photos that spins when dragged
 - [Polaroids on a string](/examples/polaroid-string): photos that hang from a curve and swing as you drag
 - [Viewfinder flip](/examples/viewfinder-flip): folded photos that turn flat inside a frame
