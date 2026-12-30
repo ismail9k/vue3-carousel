@@ -24,6 +24,8 @@ import MouseWheelExampleRaw from './ExampleMouseWheel.vue?raw'
 // @ts-ignore
 import NativeCssExampleRaw from './ExampleNativeCss.vue?raw'
 // @ts-ignore
+import PolaroidStringExampleRaw from './ExamplePolaroidString.vue?raw'
+// @ts-ignore
 import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
 // @ts-ignore
 import VerticalExampleRaw from './ExampleVertical.vue?raw'
@@ -48,5 +50,6 @@ export const NativeCssExample = formatExample(NativeCssExampleRaw)
 export const HeroBannerExample = formatExample(HeroBannerExampleRaw)
 export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRaw)
 export const CardDeckExample = formatExample(CardDeckExampleRaw)
+export const PolaroidStringExample = formatExample(PolaroidStringExampleRaw)
 export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
 export const ViewfinderFlipExample = formatExample(ViewfinderFlipExampleRaw)
