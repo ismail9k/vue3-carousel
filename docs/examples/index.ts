@@ -28,6 +28,8 @@ import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
 // @ts-ignore
 import VerticalExampleRaw from './ExampleVertical.vue?raw'
 // @ts-ignore
+import ViewfinderFlipExampleRaw from './ExampleViewfinderFlip.vue?raw'
+// @ts-ignore
 import WrapAroundExampleRaw from './ExampleWrapAround.vue?raw'
 
 import { formatExample } from './format'
@@ -47,3 +49,4 @@ export const HeroBannerExample = formatExample(HeroBannerExampleRaw)
 export const GalleryThumbnailsExample = formatExample(GalleryThumbnailsExampleRaw)
 export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
+export const ViewfinderFlipExample = formatExample(ViewfinderFlipExampleRaw)
