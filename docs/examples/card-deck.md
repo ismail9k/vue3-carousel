@@ -20,6 +20,8 @@ Five photos in a loose pile. Drag the top card sideways or use the buttons; drag
 - [`drag`, `slide-start` and `slide-end`](/api/events): let the top card follow the pointer and tell which card moves
 - [`Navigation`](/components/navigation) and [`Counter`](/components/counter): placed below the pile and connected with a template ref
 
+The design is inspired by [Stacked Card Image Carousel](https://21st.dev/@kedhareswer/components/card-deck-carousel) by Kedhareswer Naidu.
+
 ## Prompt
 
 ```text
