@@ -29,6 +29,11 @@ Every page below is also served as Markdown at its `.md` URL. The whole document
 - [Product Cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md): A row of product cards that shows more cards on wider screens, with part of the next card in view.
 - [Hero Banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md): A large banner at the top of a page that fades between a few messages, with a pause button and a position bar.
 - [Gallery with Thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md): One large photo at a time, with a counter on it and a row of small pictures below to jump between photos.
+- [Polaroid Arc](https://vue3-carousel.ismail9k.com/examples/polaroid-arc.md): Instant photos fanned around a large wheel. The wheel turns as you drag, the title rolls along the same curve and the background takes the color of the current photo.
+- [3D Carousel](https://vue3-carousel.ismail9k.com/examples/3d-carousel.md): A ring of photos that turns in 3D. Drag it to spin it, and select a photo to see it larger.
+- [Polaroids on a String](https://vue3-carousel.ismail9k.com/examples/polaroid-string.md): Instant photos pegged to a sagging string that slide along it and swing as you drag.
+- [Viewfinder Flip](https://vue3-carousel.ismail9k.com/examples/viewfinder-flip.md): A row of folded photos where the current one turns flat inside a fixed frame, like looking through a viewfinder.
+- [Card Deck](https://vue3-carousel.ismail9k.com/examples/card-deck.md): A pile of photos where the top card slides off to the side and goes back under the others.
 
 ## API
 

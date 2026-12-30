@@ -9,6 +9,11 @@ Each of these has its own page with the parts it uses, the full code and a promp
 - [Product cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md): a row of cards that shows more on wider screens
 - [Hero banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md): large messages that fade on a timer, with a pause button
 - [Gallery with thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md): one large photo with small pictures to jump between
+- [Polaroid arc](https://vue3-carousel.ismail9k.com/examples/polaroid-arc.md): instant photos on a wheel that turns as you drag
+- [3D carousel](https://vue3-carousel.ismail9k.com/examples/3d-carousel.md): a ring of photos that spins when dragged
+- [Polaroids on a string](https://vue3-carousel.ismail9k.com/examples/polaroid-string.md): photos that hang from a curve and swing as you drag
+- [Viewfinder flip](https://vue3-carousel.ismail9k.com/examples/viewfinder-flip.md): folded photos that turn flat inside a frame
+- [Card deck](https://vue3-carousel.ismail9k.com/examples/card-deck.md): a pile of photos where the top card goes back under the others
 
 ## Basic
 
