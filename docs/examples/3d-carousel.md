@@ -22,6 +22,8 @@ Twelve photos. The ring follows the pointer, settles on a photo when released, a
 
 The ring itself is custom CSS, because no setting draws one. The carousel still handles dragging, the keyboard, the buttons and the current photo.
 
+The design is inspired by [3D Carousel](https://21st.dev/@cult-ui/components/3d-carousel) by cult/ui.
+
 ## Prompt
 
 ```text
