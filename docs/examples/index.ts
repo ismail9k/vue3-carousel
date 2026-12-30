@@ -28,6 +28,8 @@ import PolaroidStringExampleRaw from './ExamplePolaroidString.vue?raw'
 // @ts-ignore
 import ProductCardsExampleRaw from './ExampleProductCards.vue?raw'
 // @ts-ignore
+import ThreeDCarouselExampleRaw from './ExampleThreeDCarousel.vue?raw'
+// @ts-ignore
 import VerticalExampleRaw from './ExampleVertical.vue?raw'
 // @ts-ignore
 import ViewfinderFlipExampleRaw from './ExampleViewfinderFlip.vue?raw'
@@ -53,3 +55,4 @@ export const CardDeckExample = formatExample(CardDeckExampleRaw)
 export const PolaroidStringExample = formatExample(PolaroidStringExampleRaw)
 export const ProductCardsExample = formatExample(ProductCardsExampleRaw)
 export const ViewfinderFlipExample = formatExample(ViewfinderFlipExampleRaw)
+export const ThreeDCarouselExample = formatExample(ThreeDCarouselExampleRaw)
