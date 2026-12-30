@@ -31,6 +31,7 @@ const sidebar = [
       { text: 'Product Cards', link: '/examples/product-cards' },
       { text: 'Hero Banner', link: '/examples/hero-banner' },
       { text: 'Gallery with Thumbnails', link: '/examples/gallery-thumbnails' },
+      { text: 'Card Deck', link: '/examples/card-deck' },
     ],
   },
   {

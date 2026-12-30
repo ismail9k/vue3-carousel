@@ -9,6 +9,7 @@ Each of these has its own page with the parts it uses, the full code and a promp
 - [Product cards](/examples/product-cards): a row of cards that shows more on wider screens
 - [Hero banner](/examples/hero-banner): large messages that fade on a timer, with a pause button
 - [Gallery with thumbnails](/examples/gallery-thumbnails): one large photo with small pictures to jump between
+- [Card deck](/examples/card-deck): a pile of photos where the top card goes back under the others
 
 ## Basic
 
