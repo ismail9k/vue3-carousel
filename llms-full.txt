@@ -552,14 +552,17 @@ If you translate `ariaGallery`, keep `{id}` in it, or give each carousel its own
 
 Source: https://vue3-carousel.ismail9k.com/examples.md
 
-This page showcases examples of the carousel component with live demos. Explore different configurations from basic to advanced, and use the provided code samples as starting points for your own implementations.
+Each example has its own page with a live demo, the parts and settings it uses, a prompt you can paste into a coding agent, and the full code.
 
-## Examples with prompts
+## Designs
 
-Each of these has its own page with the parts it uses, the full code and a prompt you can paste into a coding agent.
+Complete looks for a specific purpose.
 
 - [Product cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md): a row of cards that shows more on wider screens
 - [Hero banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md): large messages that fade on a timer, with a pause button
+- [Spotlight gallery](https://vue3-carousel.ismail9k.com/examples/spotlight-gallery.md): a large centered card with its neighbors in view and a dot that fills
+- [Card shelves](https://vue3-carousel.ismail9k.com/examples/card-shelves.md): rows of cards that run off the page, with buttons below
+- [Scrollbar cards](https://vue3-carousel.ismail9k.com/examples/scrollbar-cards.md): a row of story cards with a slim scrollbar below
 - [Gallery with thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md): one large photo with small pictures to jump between
 - [Polaroid arc](https://vue3-carousel.ismail9k.com/examples/polaroid-arc.md): instant photos on a wheel that turns as you drag
 - [3D carousel](https://vue3-carousel.ismail9k.com/examples/3d-carousel.md): a ring of photos that spins when dragged
@@ -567,750 +570,21 @@ Each of these has its own page with the parts it uses, the full code and a promp
 - [Viewfinder flip](https://vue3-carousel.ismail9k.com/examples/viewfinder-flip.md): folded photos that turn flat inside a frame
 - [Card deck](https://vue3-carousel.ismail9k.com/examples/card-deck.md): a pile of photos where the top card goes back under the others
 
-## Basic
-
-A simple implementation of the carousel with default settings.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 200,
-  itemsToShow: 2,
-  gap: 5,
-}
-</script>
-
-<template>
-  <Carousel v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-      <Pagination />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-pgn-background-color: rgba(255, 255, 255, 0.7);
-  --vc-pgn-active-color: rgba(255, 255, 255, 1);
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Wrap Around
-
-Demonstrates a carousel with continuous wrap-around functionality.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Navigation } from 'vue3-carousel'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 200,
-  itemsToShow: 2,
-  gap: 5,
-  wrapAround: true,
-}
-</script>
-
-<template>
-  <Carousel v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Vertical
-
-Showcases a vertically scrolling carousel. Adjust the height to better fit your content.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
-
-const carouselConfig = {
-  dir: 'ttb',
-  wrapAround: true,
-  itemsToShow: 2,
-  snapAlign: 'center',
-  height: '400px',
-  gap: 5,
-}
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-</script>
-
-<template>
-  <Carousel v-bind="carouselConfig">
-    <Slide v-for="img in images" :key="img.id">
-      <img :src="img.url" />
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-      <Pagination />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-pgn-background-color: rgba(255, 255, 255, 0.7);
-  --vc-pgn-active-color: rgba(255, 255, 255, 1);
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-.carousel__slide {
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Breakpoints
-
-An example of a responsive carousel with breakpoints for varying screen sizes.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Navigation } from 'vue3-carousel'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-// Carousel configuration
-const config = {
-  height: 200,
-  itemsToShow: 1,
-  gap: 5,
-  snapAlign: 'center',
-
-  // 'breakpointMode' determines how the carousel breakpoints are calculated
-  // Acceptable values: 'viewport' (default) | 'carousel'
-  // 'viewport' - breakpoints are based on the viewport width
-  // 'carousel' - breakpoints are based on the carousel width
-  breakpointMode: 'carousel',
-
-  // Breakpoints are mobile-first
-  // Any settings not specified will fall back to the carousel's default settings
-  breakpoints: {
-    // 300px and up
-    300: {
-      itemsToShow: 2,
-      snapAlign: 'center',
-    },
-    // 400px and up
-    400: {
-      itemsToShow: 3,
-      snapAlign: 'start',
-    },
-    // 500px and up
-    500: {
-      itemsToShow: 4,
-      snapAlign: 'start',
-    },
-  },
-}
-</script>
-
-<template>
-  <!-- Resizable container for testing 'carousel' breakpointMode -->
-  <!-- Drag the right edge to adjust the width and see the breakpoints change -->
-  <div class="carousel__wrapper">
-    <Carousel v-bind="config">
-      <Slide v-for="image in images" :key="image.id">
-        <img :src="image.url" alt="image" />
-      </Slide>
-
-      <template #addons>
-        <Navigation />
-      </template>
-    </Carousel>
-  </div>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.carousel__wrapper {
-  resize: horizontal;
-  border: 2px dashed gray;
-  overflow: auto;
-  max-width: 688px;
-  padding: 2px;
-}
-</style>
-```
-
-## Autoplay
-
-Illustrates the carousel with autoplay functionality enabled.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Navigation } from 'vue3-carousel'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 200,
-  itemsToShow: 2,
-  gap: 5,
-  autoplay: 4000,
-  wrapAround: true,
-  pauseAutoplayOnHover: true,
-}
-</script>
-
-<template>
-  <Carousel v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Marquee
-
-Scrolls the slides continuously at a constant speed, pausing on hover.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide } from 'vue3-carousel'
-
-const images = Array.from({ length: 8 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 160,
-  itemsToShow: 3,
-  gap: 10,
-  marquee: true,
-  marqueeSpeed: 60,
-  pauseAutoplayOnHover: true,
-}
-</script>
-
-<template>
-  <Carousel v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Mouse Wheel
-
-Demonstrates the carousel with mouse wheel scrolling navigation enabled.
-
-```vue
-<script setup>
-import { Carousel, Pagination, Navigation, Slide } from 'vue3-carousel'
-import 'vue3-carousel/carousel.css'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 200,
-  itemsToShow: 2,
-  gap: 5,
-  mouseWheel: true,
-  wrapAround: true,
-}
-</script>
-
-<template>
-  <Carousel v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <div class="carousel__item">
-        <img :src="image.url" alt="image" />
-      </div>
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-      <Pagination />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-pgn-background-color: rgba(255, 255, 255, 0.7);
-  --vc-pgn-active-color: rgba(255, 255, 255, 1);
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Native CSS
-
-A scroll-snap carousel driven by the browser. Its buttons and markers are drawn with CSS where the browser supports that, and by the regular navigation and pagination elsewhere.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
-
-const carouselConfig = {
-  // CSS-only buttons and markers where the browser has them;
-  // the Navigation and Pagination below are the fallback elsewhere
-  nativeCss: { navigation: true, pagination: true },
-  itemsToShow: 2.5,
-  gap: 10,
-  snapAlign: 'start',
-}
-</script>
-
-<template>
-  <Carousel v-bind="carouselConfig">
-    <Slide v-for="slide in 10" :key="slide">
-      <div class="carousel__item">{{ slide }}</div>
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-      <Pagination />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-pgn-background-color: rgba(255, 255, 255, 0.7);
-  --vc-pgn-active-color: rgba(255, 255, 255, 1);
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-.carousel__item {
-  min-height: 200px;
-  width: 100%;
-  background-color: #3b3f5c;
-  color: var(--vc-clr-white);
-  font-size: 20px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-</style>
-```
-
-## Active Classes
-
-An example highlighting active items with custom classes.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Navigation } from 'vue3-carousel'
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const carouselConfig = {
-  height: 200,
-  itemsToShow: 3.5,
-  wrapAround: true,
-}
-</script>
-
-<template>
-  <Carousel v-bind="carouselConfig">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  --carousel-transition: 300ms;
-  --carousel-opacity-inactive: 0.7;
-  --carousel-opacity-active: 1;
-  --carousel-opacity-near: 0.9;
-
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.carousel__viewport {
-  perspective: 2000px;
-}
-
-.carousel__track {
-  transform-style: preserve-3d;
-}
-
-.carousel__slide--sliding {
-  transition:
-    opacity var(--carousel-transition),
-    transform var(--carousel-transition);
-}
-
-.carousel.is-dragging .carousel__slide {
-  transition:
-    opacity var(--carousel-transition),
-    transform var(--carousel-transition);
-}
-
-.carousel__slide {
-  opacity: var(--carousel-opacity-inactive);
-  transform: translateX(10px) rotateY(-12deg) scale(0.9);
-}
-
-.carousel__slide--prev {
-  opacity: var(--carousel-opacity-near);
-  transform: rotateY(-10deg) scale(0.95);
-}
-
-.carousel__slide--active {
-  opacity: var(--carousel-opacity-active);
-  transform: rotateY(0) scale(1);
-}
-
-.carousel__slide--next {
-  opacity: var(--carousel-opacity-near);
-  transform: rotateY(10deg) scale(0.95);
-}
-
-.carousel__slide--next ~ .carousel__slide {
-  opacity: var(--carousel-opacity-inactive);
-  transform: translateX(-10px) rotateY(12deg) scale(0.9);
-}
-</style>
-```
-
-## Custom Navigation
-
-A demonstration of the carousel with fully customizable navigation controls.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { ref } from 'vue'
-import { Carousel, Slide } from 'vue3-carousel'
-
-const carouselRef = ref()
-const currentSlide = ref(1)
-
-const next = () => carouselRef.value.next()
-const prev = () => carouselRef.value.prev()
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-
-const config = {
-  height: 200,
-  itemsToShow: 2,
-  gap: 5,
-}
-</script>
-
-<template>
-  <Carousel ref="carouselRef" v-model="currentSlide" v-bind="config">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="image" />
-    </Slide>
-  </Carousel>
-
-  <div>
-    <button @click="prev">Prev</button>
-    <input type="number" min="0" max="9" v-model="currentSlide" />
-    <button @click="next">Next</button>
-  </div>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>
-```
-
-## Gallery
-
-Transforms the carousel into a gallery-style component.
-
-```vue
-<script setup>
-import 'vue3-carousel/carousel.css'
-import { Carousel, Slide, Navigation } from 'vue3-carousel'
-import { ref } from 'vue'
-
-const currentSlide = ref(0)
-
-const slideTo = (nextSlide) => (currentSlide.value = nextSlide)
-
-const galleryConfig = {
-  itemsToShow: 1,
-  wrapAround: true,
-  slideEffect: 'fade',
-  mouseDrag: false,
-  touchDrag: false,
-  height: 320,
-}
-
-const thumbnailsConfig = {
-  height: 80,
-  itemsToShow: 6,
-  wrapAround: true,
-  touchDrag: false,
-  gap: 10,
-}
-
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
-}))
-</script>
-
-<template>
-  <Carousel id="gallery" v-bind="galleryConfig" v-model="currentSlide">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="Gallery Image" class="gallery-image" />
-    </Slide>
-  </Carousel>
-
-  <Carousel id="thumbnails" v-bind="thumbnailsConfig" v-model="currentSlide">
-    <Slide v-for="image in images" :key="image.id">
-      <template #default="{ currentIndex, isActive }">
-        <div
-          :class="['thumbnail', { 'is-active': isActive }]"
-          @click="slideTo(currentIndex)"
-        >
-          <img :src="image.url" alt="Thumbnail Image" class="thumbnail-image" />
-        </div>
-      </template>
-    </Slide>
-
-    <template #addons>
-      <Navigation />
-    </template>
-  </Carousel>
-</template>
-
-<style>
-:root {
-  background-color: #242424;
-}
-
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gallery-image {
-  border-radius: 16px;
-}
-
-#thumbnails {
-  margin-top: 10px;
-}
-
-.thumbnail {
-  height: 100%;
-  width: 100%;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.thumbnail.is-active,
-.thumbnail:hover {
-  opacity: 1;
-}
-</style>
-```
+## Features
+
+One setting or technique at a time, as a starting point for your own design.
+
+- [Basic](https://vue3-carousel.ismail9k.com/examples/basic.md): a row of photos with buttons and markers
+- [Wrap Around](https://vue3-carousel.ismail9k.com/examples/wrap-around.md): a row that continues from the last photo to the first
+- [Vertical](https://vue3-carousel.ismail9k.com/examples/vertical.md): a column of photos that moves up and down
+- [Breakpoints](https://vue3-carousel.ismail9k.com/examples/breakpoints.md): a row that shows more photos when it has more room
+- [Autoplay](https://vue3-carousel.ismail9k.com/examples/autoplay.md): a row that moves on by itself, with a pause button
+- [Marquee](https://vue3-carousel.ismail9k.com/examples/marquee.md): a strip of photos that glides past without stopping
+- [Mouse Wheel](https://vue3-carousel.ismail9k.com/examples/mouse-wheel.md): a row that also moves with the mouse wheel
+- [Native CSS](https://vue3-carousel.ismail9k.com/examples/native-css.md): a row scrolled by the browser itself
+- [Active Classes](https://vue3-carousel.ismail9k.com/examples/active-classes.md): a row where the current photo stands out
+- [Custom Navigation](https://vue3-carousel.ismail9k.com/examples/custom-navigation.md): your own buttons and a list to choose from
+- [Synced Carousels](https://vue3-carousel.ismail9k.com/examples/synced-carousels.md): a large photo and a row of small ones that move together
 
 ---
 
@@ -2403,6 +1677,802 @@ const banners = [
   font-weight: 600;
   padding: 12px 20px;
   text-decoration: none;
+}
+</style>
+```
+
+---
+
+# Spotlight Gallery
+
+Source: https://vue3-carousel.ismail9k.com/examples/spotlight-gallery.md
+
+One large card in the middle with part of the next and previous cards on both sides. Dots below show the position, and the current one fills up until the gallery moves on.
+
+## When to use it
+
+Use it at the top of a page for three to seven stories that lead to other pages. When each message needs the full width, a hero banner fits better.
+
+## Demo
+
+Five stories with a photo, text and a link. They change every six seconds, wait while the pointer or keyboard focus is on them, and can be paused.
+
+## Parts and settings used
+
+- [`Autoplay`](https://vue3-carousel.ismail9k.com/components/autoplay.md): moves to the next story and gives people a button to pause
+- [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md): the dots; CSS stretches the current one and fills it while the timer runs
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md): a little more than one, so the cards on both sides stay in view
+- [`breakpoints` and `breakpointMode`](https://vue3-carousel.ismail9k.com/config.md): show more of the side cards when the carousel is wider
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): continues from the last story to the first, so there is always a card on both sides
+- [`transition` and `transitionEasing`](https://vue3-carousel.ismail9k.com/config.md): a slower move that suits a large card
+
+The design is inspired by the gallery on [Apple Developer](https://developer.apple.com/).
+
+## Prompt
+
+```text
+Build a spotlight gallery in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/spotlight-gallery.md
+Use: Carousel and Slide with one card per slide; itemsToShow 1.15 with breakpointMode "carousel" for 1.3 from 600px and 1.8 from 1200px, so part of the side cards is visible; wrapAround; in the addons slot, one centered row below the cards with Pagination for the dots and Autoplay with a delay of 6000 for the timer and pause button; a CSS animation as long as the delay that fills the current dot only while the button has the carousel__autoplay--playing class and not carousel__autoplay--holding.
+Adapt: take the stories, links, images, fonts, colors and button styles from this project. Raise the delay if a card takes longer than six seconds to read, and keep the fill animation equal to it. Use at least three cards.
+Keep: the title, text and link are real HTML over the image, not part of it; text on the current card has at least 4.5:1 contrast on every image, for example with a dark gradient behind it; each dot has a press area of at least 24 by 24 pixels, even if the dot looks smaller; ariaGallery in i18n says what the stories are about.
+Do not: write a timer, a hover listener or your own dots, and do not set the carousel's autoplay prop, because the Autoplay part replaces it.
+Check: the current card is centered with a part of a card on both sides, also on the first and last story; the dot is full when the gallery moves on; with the pointer over a card the gallery waits, and the fill starts again when the pointer leaves; the pause button stops it and its label changes to "Play automatic slides"; with reduced motion turned on in the system it starts paused; at 375px wide the text and link fit inside the card; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Autoplay, Carousel, Pagination, Slide } from 'vue3-carousel'
+
+// Shared by the timer and the filling dot
+const delay = 6000
+
+const settings = {
+  // The rest of the width shows the cards on both sides
+  itemsToShow: 1.15,
+  gap: 12,
+  breakpointMode: 'carousel',
+  breakpoints: {
+    600: { itemsToShow: 1.3, gap: 16 },
+    1200: { itemsToShow: 1.8, gap: 20 },
+  },
+  wrapAround: true,
+  transition: 700,
+  transitionEasing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  i18n: { ariaGallery: 'Featured stories' },
+}
+
+const stories = [
+  {
+    id: 1015,
+    title: 'Down the fjord',
+    text: 'Three quiet days by kayak.',
+    url: '#fjord',
+    action: 'Read more',
+  },
+  {
+    id: 1036,
+    title: 'Winter camp',
+    text: 'How to stay warm above the snow line.',
+    url: '#winter',
+    action: 'Watch now',
+  },
+  {
+    id: 1039,
+    title: 'Hidden waterfalls',
+    text: 'A forest walk for a slow weekend.',
+    url: '#waterfalls',
+    action: 'See the route',
+  },
+  {
+    id: 1016,
+    title: 'Red rock country',
+    text: 'The best hour to see the canyon.',
+    url: '#canyon',
+    action: 'Read more',
+  },
+  {
+    id: 1018,
+    title: 'Above the clouds',
+    text: 'Five hill paths for beginners.',
+    url: '#hills',
+    action: 'Pick a path',
+  },
+].map((story) => ({
+  ...story,
+  image: `https://picsum.photos/id/${story.id}/1200/675`,
+}))
+</script>
+
+<template>
+  <div class="spotlight" :style="{ '--delay': `${delay}ms` }">
+    <Carousel v-bind="settings">
+      <Slide v-for="story in stories" :key="story.id">
+        <article class="spotlight__card">
+          <!-- Empty alt: the image is decoration behind the text -->
+          <img :src="story.image" alt="" width="1200" height="675" />
+          <div class="spotlight__caption">
+            <a :href="story.url" :aria-label="`${story.action}: ${story.title}`">
+              {{ story.action }}
+            </a>
+            <p>
+              <strong>{{ story.title }}</strong>
+              {{ story.text }}
+            </p>
+          </div>
+        </article>
+      </Slide>
+
+      <template #addons>
+        <div class="spotlight__controls">
+          <Pagination />
+          <Autoplay :delay="delay" />
+        </div>
+      </template>
+    </Carousel>
+  </div>
+</template>
+
+<style>
+.spotlight {
+  --vc-autoplay-background: #2a2a2e;
+  --vc-autoplay-color: #fff;
+  --vc-autoplay-size: 48px;
+  background: #111;
+  color: #fff;
+  container-type: inline-size;
+  font-family: system-ui, sans-serif;
+  padding-block: 16px;
+}
+
+.spotlight__card {
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.spotlight__card img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.spotlight__caption {
+  align-items: start;
+  /* Dark enough behind the text for any photo */
+  background: linear-gradient(transparent, rgb(0 0 0 / 75%) 72px);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 16px;
+  inset: auto 0 0;
+  padding: 88px 24px 24px;
+  position: absolute;
+  text-align: start;
+}
+
+.spotlight__caption p {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.spotlight__caption strong {
+  display: block;
+}
+
+.spotlight__caption a {
+  background: #fff;
+  border-radius: 999px;
+  color: #111;
+  flex-shrink: 0;
+  font-size: 15px;
+  padding: 10px 18px;
+  text-decoration: none;
+}
+
+/* The cards on the sides step back until they are current */
+.spotlight__caption > * {
+  transition: opacity 400ms;
+}
+
+.spotlight .carousel__slide:not(.carousel__slide--active) .spotlight__caption > * {
+  opacity: 0.45;
+}
+
+@container (min-width: 480px) {
+  .spotlight__card {
+    aspect-ratio: 16 / 9;
+  }
+
+  .spotlight__caption {
+    align-items: center;
+    flex-direction: row;
+  }
+}
+
+.spotlight__controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.spotlight .carousel__pagination,
+.spotlight .carousel__autoplay {
+  position: static;
+  transform: none;
+}
+
+.spotlight .carousel__autoplay {
+  --vc-icn-width: 60%;
+  border-radius: 50%;
+}
+
+.spotlight .carousel__pagination {
+  align-items: center;
+  background: #2a2a2e;
+  border-radius: 999px;
+  gap: 0;
+  padding-inline: 12px;
+}
+
+/* The button is larger than its dot, so it is easy to press */
+.spotlight .carousel__pagination-button {
+  background: none;
+  height: 32px;
+  padding-inline: 8px;
+  transition: width 400ms;
+  width: 24px;
+}
+
+.spotlight .carousel__pagination-button--active {
+  width: 60px;
+}
+
+.spotlight .carousel__pagination-button::before {
+  background: #97979d;
+  border-radius: 4px;
+  content: '';
+  display: block;
+  height: 8px;
+}
+
+.spotlight .carousel__pagination-button--active::before {
+  background: linear-gradient(#fff, #fff) no-repeat #66666c;
+}
+
+/* Fills only while the timer runs. A hold restarts the timer, and so the fill */
+.spotlight__controls:has(.carousel__autoplay--playing:not(.carousel__autoplay--holding))
+  .carousel__pagination-button--active::before {
+  animation: spotlight-fill var(--delay) linear;
+}
+
+@keyframes spotlight-fill {
+  from {
+    background-size: 0 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.spotlight a:focus-visible,
+.spotlight button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight .carousel__track,
+  .spotlight .carousel__pagination-button,
+  .spotlight__caption > * {
+    transition: none;
+  }
+}
+</style>
+```
+
+---
+
+# Card Shelves
+
+Source: https://vue3-carousel.ismail9k.com/examples/card-shelves.md
+
+Rows of cards that line up with the page and run off its edge, each with a link to the full list and the buttons below.
+
+## When to use it
+
+Use it on a home page to preview several lists, such as events, videos or articles, one row each. For a single list inside a narrow column, product cards fit better.
+
+## Demo
+
+Two shelves with the same settings: seven events as text cards and seven videos with a picture. Drag a row or use its buttons.
+
+## Parts and settings used
+
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons, placed below the row next to the link
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md): a fraction leaves part of the next card in view, which shows there is more
+- [`breakpoints` and `breakpointMode`](https://vue3-carousel.ismail9k.com/config.md): `'carousel'` counts cards from the row's own width
+- [`itemsToScroll`](https://vue3-carousel.ismail9k.com/config.md): the whole cards in view, so Next shows new cards each time and stops as soon as the last one is visible
+- [`snapAlign: 'start'`](https://vue3-carousel.ismail9k.com/config.md) and [`gap`](https://vue3-carousel.ismail9k.com/config.md): line the first card up with the heading and space the rest
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names each row and its buttons for screen readers, so the two rows are easy to tell apart
+
+The design is inspired by the event and video rows on [Apple Developer](https://developer.apple.com/).
+
+## Prompt
+
+```text
+Build shelves of cards in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/card-shelves.md
+Use: one Carousel per shelf with Slide for each card, all sharing one settings object; itemsToShow 1.2, gap 16 and snapAlign "start"; breakpoints with breakpointMode "carousel" for 2.4 cards from 560px and 3.7 from 900px, each with itemsToScroll set to the whole cards in view (2 and 3); in the addons slot, a row below the cards with a link to the full list on one side and Navigation on the other; overflow visible on the carousel__viewport class and overflow clip on a full-width wrapper, so cards run to the edge of the page; not overflow hidden, because keyboard focus could scroll the wrapper.
+Adapt: take the lists, links, headings, colors and card markup from this project, and reuse its card components if it has them. Match the width of the shelf to the page's content column.
+Keep: each card is one real link with its title as text; cards in one row have the same height; images have a fixed aspect ratio so the page does not jump; the focus outline is visible; ariaGallery, ariaNextSlide and ariaPreviousSlide in i18n are different for every shelf.
+Do not: write your own scrolling, drag, resize listener or slide index math, and do not add autoplay or a loop, because people compare the cards at their own pace.
+Check: the first card lines up with the heading, and cards reach the edge of the page without a horizontal scrollbar; the previous button is disabled at the start and the next button as soon as the last card is in view; the buttons of one shelf do not move the other; dragging a card with the mouse does not open its link, and clicking it does; Tab reaches every card, and the headings stay in place while the row moves; at 375px wide one full card and part of the next are visible; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  itemsToShow: 1.2,
+  gap: 16,
+  snapAlign: 'start',
+  breakpointMode: 'carousel',
+  // Scrolling by whole cards in view makes Next stop as soon as the last one shows
+  breakpoints: {
+    560: { itemsToShow: 2.4, itemsToScroll: 2 },
+    900: { itemsToShow: 3.7, itemsToScroll: 3 },
+  },
+}
+
+const eventSettings = {
+  ...settings,
+  i18n: {
+    ariaGallery: 'Upcoming events',
+    ariaNextSlide: 'Next events',
+    ariaPreviousSlide: 'Previous events',
+  },
+}
+
+const videoSettings = {
+  ...settings,
+  i18n: {
+    ariaGallery: 'Latest videos',
+    ariaNextSlide: 'Next videos',
+    ariaPreviousSlide: 'Previous videos',
+  },
+}
+
+const events = [
+  { title: 'Read a trail map', place: 'Online', date: 'March 4', seats: 'Open' },
+  { title: 'Pack for three days', place: 'Bergen', date: 'March 9', seats: '6 left' },
+  { title: 'Night photography', place: 'Bergen', date: 'March 12', seats: '2 left' },
+  { title: 'First aid outdoors', place: 'Online', date: 'March 18', seats: 'Open' },
+  { title: 'Cook on one burner', place: 'Oslo', date: 'March 21', seats: '9 left' },
+  { title: 'Plan a family hike', place: 'Online', date: 'March 27', seats: 'Open' },
+  { title: 'Repair your own gear', place: 'Oslo', date: 'April 2', seats: '4 left' },
+].map((event, index) => ({ ...event, url: `#event-${index + 1}` }))
+
+const videos = [
+  { id: 1036, title: 'Setting up a winter camp', length: '12 min' },
+  { id: 1016, title: 'Light and shadow in the canyon', length: '8 min' },
+  { id: 1015, title: 'Paddling the fjord, part one', length: '21 min' },
+  { id: 58, title: 'The last lighthouse keeper', length: '15 min' },
+  { id: 1039, title: 'Finding water in the forest', length: '9 min' },
+  { id: 76, title: 'Across the country by bicycle', length: '18 min' },
+  { id: 1018, title: 'Walking above the clouds', length: '11 min' },
+].map((video) => ({
+  ...video,
+  url: `#video-${video.id}`,
+  image: `https://picsum.photos/id/${video.id}/640/360`,
+}))
+</script>
+
+<template>
+  <div class="shelves">
+    <section class="shelf">
+      <h2>Join an event</h2>
+      <Carousel v-bind="eventSettings">
+        <Slide v-for="event in events" :key="event.url">
+          <a :href="event.url" class="shelf__card shelf__event">
+            <strong>{{ event.title }}</strong>
+            <span class="shelf__muted">{{ event.place }}</span>
+            <span class="shelf__date">
+              <span class="shelf__badge">{{ event.seats }}</span>
+              {{ event.date }}
+            </span>
+          </a>
+        </Slide>
+
+        <template #addons>
+          <div class="shelf__footer">
+            <a href="#events">View all events</a>
+            <Navigation />
+          </div>
+        </template>
+      </Carousel>
+    </section>
+
+    <section class="shelf">
+      <h2>Latest videos</h2>
+      <Carousel v-bind="videoSettings">
+        <Slide v-for="video in videos" :key="video.id">
+          <a :href="video.url" class="shelf__card">
+            <!-- Empty alt: the title is right below -->
+            <img :src="video.image" alt="" width="640" height="360" />
+            <span>{{ video.title }}</span>
+            <span class="shelf__muted">{{ video.length }}</span>
+          </a>
+        </Slide>
+
+        <template #addons>
+          <div class="shelf__footer">
+            <a href="#videos">View all videos</a>
+            <Navigation />
+          </div>
+        </template>
+      </Carousel>
+    </section>
+  </div>
+</template>
+
+<style>
+.shelves {
+  --vc-nav-background: #38383d;
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 36px;
+  --vc-nav-width: 36px;
+  background: #111;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  /* Cuts the cards at the edge of the page. With hidden, keyboard focus could scroll it */
+  overflow: clip;
+  padding-block: 32px;
+}
+
+.shelf {
+  margin-inline: auto;
+  max-width: 1250px;
+  width: calc(100% - 48px);
+}
+
+.shelf + .shelf {
+  margin-top: 48px;
+}
+
+.shelf h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.shelf .carousel__viewport {
+  overflow: visible;
+}
+
+.shelf .carousel__slide {
+  align-items: stretch;
+}
+
+.shelf__card {
+  border-radius: 16px;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: none;
+  width: 100%;
+}
+
+.shelf__card img {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  display: block;
+  height: auto;
+  margin-bottom: 8px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.shelf__event {
+  background: #212124;
+  min-height: 190px;
+  padding: 20px;
+}
+
+.shelf__event strong {
+  font-size: 18px;
+}
+
+.shelf__muted {
+  color: #a8a8ad;
+  font-size: 14px;
+}
+
+.shelf__date {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.shelf__badge {
+  background: #3d3d42;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 3px 8px;
+}
+
+.shelf__footer {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.shelf__footer a {
+  background: #38383d;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  margin-inline-end: auto;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+.shelf .carousel__prev,
+.shelf .carousel__next {
+  position: static;
+  transform: none;
+}
+
+.shelf a:focus-visible,
+.shelf button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf .carousel__track {
+    transition: none;
+  }
+}
+</style>
+```
+
+---
+
+# Scrollbar Cards
+
+Source: https://vue3-carousel.ismail9k.com/examples/scrollbar-cards.md
+
+A row of story cards with a slim scrollbar below it, and the buttons above on the right.
+
+## When to use it
+
+Use it for articles, collections or categories that people browse sideways, where a scrollbar shows how much is left. It has no loop, and the cards cannot be dragged with a mouse; when you need mouse drag, [card shelves](https://vue3-carousel.ismail9k.com/examples/card-shelves.md) fit better.
+
+## Demo
+
+Eight stories. Point at the row to see the scrollbar, then drag it, swipe, scroll sideways or use the buttons.
+
+## Parts and settings used
+
+- [`nativeCss`](https://vue3-carousel.ismail9k.com/config.md#native-css-mode): lets the browser scroll and snap the row, so the scrollbar is the browser's own; the carousel hides it by default and the example's CSS shows it again
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons, placed above the row
+- [`breakpoints` and `breakpointMode`](https://vue3-carousel.ismail9k.com/config.md): `'carousel'` counts cards from the row's own width
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md) and [`itemsToScroll`](https://vue3-carousel.ismail9k.com/config.md): whole cards on wide rows, and Next shows new ones each time
+- [`snapAlign: 'start'`](https://vue3-carousel.ismail9k.com/config.md) and [`gap`](https://vue3-carousel.ismail9k.com/config.md): line the first card up with the heading and space the rest
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the row and its buttons for screen readers
+
+The design is inspired by the story row on [Nike](https://www.nike.com/tr/).
+
+## Prompt
+
+```text
+Build a row of cards with a visible scrollbar in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/scrollbar-cards.md
+Use: Carousel and Slide for each card with nativeCss true; itemsToShow 1.2, gap 12 and snapAlign "start"; breakpoints with breakpointMode "carousel" for 2 cards from 560px and 3 from 900px, each with the same itemsToScroll; Navigation in the addons slot, placed above the row at its end; CSS that sets scrollbar-width auto on .carousel.is-native .carousel__viewport, styles ::-webkit-scrollbar and its thumb, and uses scrollbar-color only where ::-webkit-scrollbar is not supported, because it turns those styles off.
+Adapt: take the cards, links, headings and colors from this project, and reuse its card components if it has them. Give the scrollbar thumb a color that stands out from the background.
+Keep: each card is one real link with its title as text; images have a fixed aspect ratio so the page does not jump; the scrollbar shows on hover and on keyboard focus, and is not hidden behind hover on touch screens, where some browsers show it only while scrolling; the focus outline is visible; ariaGallery in i18n says what the cards are about.
+Do not: build a scrollbar from elements or write scroll, drag or snap code; do not set wrapAround, slideEffect "fade", mouseDrag or mouseWheel, because they are off in this mode.
+Check: dragging the scrollbar moves the row and it settles on a card; the buttons move the row and the scrollbar follows; the previous button is disabled at the start and the next button at the end; the row does not change height when the scrollbar appears; Tab reaches every card; at 375px wide one full card and part of the next are visible and the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  // The browser scrolls the row, so its own scrollbar can be shown
+  nativeCss: true,
+  itemsToShow: 1.2,
+  gap: 12,
+  snapAlign: 'start',
+  breakpointMode: 'carousel',
+  breakpoints: {
+    560: { itemsToShow: 2, itemsToScroll: 2 },
+    900: { itemsToShow: 3, itemsToScroll: 3 },
+  },
+  i18n: {
+    ariaGallery: 'Stories from the trail',
+    ariaNextSlide: 'Next stories',
+    ariaPreviousSlide: 'Previous stories',
+  },
+}
+
+const stories = [
+  { id: 1036, title: 'A Camp in the Snow', text: 'Three nights above the tree line.' },
+  { id: 1016, title: 'Canyon Light', text: 'Why the best hour is the last one.' },
+  { id: 1015, title: 'Down the Fjord', text: 'Forty kilometers by paddle.' },
+  { id: 58, title: 'The Last Keeper', text: 'A lighthouse and its long winter.' },
+  { id: 1039, title: 'Finding Water', text: 'Follow the valley, then the sound.' },
+  { id: 76, title: 'Across by Bicycle', text: 'One gear, two borders, no map.' },
+  { id: 1018, title: 'Above the Clouds', text: 'A ridge walk for clear mornings.' },
+  { id: 49, title: 'The White Village', text: 'Where the island path ends.' },
+].map((story) => ({
+  ...story,
+  url: `#story-${story.id}`,
+  image: `https://picsum.photos/id/${story.id}/720/480`,
+}))
+</script>
+
+<template>
+  <section class="stories">
+    <h2>Stories from the Trail</h2>
+    <p>Meet the people and places behind the routes.</p>
+
+    <Carousel v-bind="settings">
+      <Slide v-for="story in stories" :key="story.id">
+        <a :href="story.url" class="story">
+          <!-- Empty alt: the title is right below -->
+          <img :src="story.image" alt="" width="720" height="480" />
+          <strong>{{ story.title }}</strong>
+          <span>{{ story.text }}</span>
+        </a>
+      </Slide>
+
+      <template #addons>
+        <Navigation />
+      </template>
+    </Carousel>
+  </section>
+</template>
+
+<style>
+.stories {
+  --vc-nav-background: #e5e5e5;
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #111;
+  --vc-nav-color-hover: #111;
+  --vc-nav-height: 44px;
+  --vc-nav-width: 44px;
+  --scrollbar-color: transparent;
+  background: #fff;
+  color: #111;
+  font-family: system-ui, sans-serif;
+  padding: 24px;
+}
+
+.stories h2 {
+  border: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+}
+
+.stories p {
+  line-height: 1.5;
+  margin: 8px 0 72px;
+}
+
+/* Above the cards, at the end of the row */
+.stories .carousel__prev,
+.stories .carousel__next {
+  inset-block: auto calc(100% + 14px);
+  inset-inline: auto 0;
+  transform: none;
+}
+
+.stories .carousel__prev {
+  inset-inline-end: 52px;
+}
+
+.stories .carousel__slide {
+  align-items: stretch;
+}
+
+.story {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: none;
+  width: 100%;
+}
+
+.story img {
+  aspect-ratio: 3 / 2;
+  display: block;
+  height: auto;
+  margin-bottom: 12px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.story strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.story span {
+  font-size: 14px;
+}
+
+.story:focus-visible {
+  outline: 3px solid #111;
+  /* Inside the card, because the row cuts what is outside it */
+  outline-offset: -3px;
+}
+
+/* The scrollbar shows while the row is in use. Touch screens have no hover, so not hidden there */
+.stories:hover,
+.stories:focus-within {
+  --scrollbar-color: #707072;
+}
+
+@media (hover: none) {
+  .stories {
+    --scrollbar-color: #707072;
+  }
+}
+
+/* The carousel hides the scrollbar in native mode */
+.stories .carousel.is-native .carousel__viewport {
+  padding-bottom: 24px;
+  scrollbar-width: auto;
+}
+
+.stories .carousel__viewport::-webkit-scrollbar {
+  height: 14px;
+}
+
+/* A transparent border keeps the thumb slim but easy to grab */
+.stories .carousel__viewport::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color) padding-box;
+  border: 4px solid transparent;
+  border-radius: 7px;
+}
+
+/* Firefox. Elsewhere these would turn the styles above off */
+@supports not selector(::-webkit-scrollbar) {
+  .stories .carousel.is-native .carousel__viewport {
+    scrollbar-color: var(--scrollbar-color) transparent;
+    scrollbar-width: thin;
+  }
 }
 </style>
 ```
@@ -3967,6 +4037,1306 @@ const onSlideEnd = () => {
     animation: none;
     transition: none;
   }
+}
+</style>
+```
+
+---
+
+# Basic
+
+Source: https://vue3-carousel.ismail9k.com/examples/basic.md
+
+A row of photos with buttons and markers, using only a few settings.
+
+## When to use it
+
+Use it as a starting point for any small set of images. For cards with text and links, [product cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md) fit better.
+
+## Demo
+
+Eight photos, two at a time. Drag the row or use the buttons and markers.
+
+## Parts and settings used
+
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons
+- [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md): one marker for every two photos, because of `paginate-by-items-to-show`
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md) and [`gap`](https://vue3-carousel.ismail9k.com/config.md): two photos in view with a small space between them
+- [`itemsToScroll`](https://vue3-carousel.ismail9k.com/config.md): two as well, so Next shows new photos each time
+- [`snapAlign: 'start'`](https://vue3-carousel.ismail9k.com/config.md): lines the first photo up with the edge
+- [`height`](https://vue3-carousel.ismail9k.com/config.md): keeps the page still while images load
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a simple photo carousel in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/basic.md
+Use: Carousel and Slide with one photo per slide; itemsToShow 2 with itemsToScroll 2, gap 8, snapAlign "start" and a fixed height of 200; Navigation and Pagination with paginate-by-items-to-show in the addons slot.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Change itemsToShow and the height to suit the images, and keep itemsToScroll in step with itemsToShow.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; the buttons and markers stay visible on light and dark photos.
+Do not: write your own scrolling, drag or slide index math, and do not add autoplay or a loop unless the project needs one.
+Check: two whole photos are in view, and next shows two new ones; the buttons, the markers, dragging and the arrow keys all move the row; the previous button is disabled at the start and the next button at the end; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 2,
+  // Next shows two new photos
+  itemsToScroll: 2,
+  gap: 8,
+  snapAlign: 'start',
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+      <Pagination paginate-by-items-to-show />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+  --vc-pgn-active-color: #fff;
+  --vc-pgn-background-color: rgb(255 255 255 / 60%);
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+```
+
+---
+
+# Wrap Around
+
+Source: https://vue3-carousel.ismail9k.com/examples/wrap-around.md
+
+A row of photos that continues from the last one to the first, in both directions.
+
+## When to use it
+
+Use it when the order does not matter and people can start anywhere. When people need to know where a list ends, such as search results, leave the loop off.
+
+## Demo
+
+Eight photos, two at a time. Go back from the first photo to reach the last one.
+
+## Parts and settings used
+
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): makes the row endless; the carousel copies slides at both ends, so there is no gap
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md) and [`gap`](https://vue3-carousel.ismail9k.com/config.md): two photos in view with a small space between them
+- [`height`](https://vue3-carousel.ismail9k.com/config.md): keeps the page still while images load
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build an endless photo carousel in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/wrap-around.md
+Use: Carousel and Slide with one photo per slide; wrapAround for the loop; itemsToShow 2, gap 8, snapAlign "start" and a fixed height of 200; Navigation in the addons slot.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Use more photos than itemsToShow, so the same photo is not in view twice.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about.
+Do not: copy slides, reset the position or write index math for the loop, because wrapAround already does this.
+Check: next on the last photo shows the first one and previous on the first shows the last, both without a jump or a gap; neither button is ever disabled; dragging past the end works the same way; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 2,
+  gap: 8,
+  snapAlign: 'start',
+  // Continues from the last photo to the first
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+```
+
+---
+
+# Vertical
+
+Source: https://vue3-carousel.ismail9k.com/examples/vertical.md
+
+Photos stacked in a column that moves up and down.
+
+## When to use it
+
+Use it in a tall, narrow space, such as beside a product or an article. On a phone a vertical drag can get in the way of scrolling the page, so a horizontal row often fits better there.
+
+## Demo
+
+Eight photos, two at a time, in an endless column. Drag it up or down or use the buttons and markers.
+
+## Parts and settings used
+
+- [`dir: 'ttb'`](https://vue3-carousel.ismail9k.com/config.md): moves the slides from top to bottom
+- [`height`](https://vue3-carousel.ismail9k.com/config.md): required for a vertical carousel, because it sets how much is in view
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): continues from the last photo to the first
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons, placed at the top and bottom
+- [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md): one marker per photo, to jump to it, placed at the side
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a vertical photo carousel in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/vertical.md
+Use: Carousel and Slide with one photo per slide; dir "ttb" and a height of 400, which a vertical carousel needs; itemsToShow 2, gap 8, snapAlign "start" and wrapAround; Navigation and Pagination in the addons slot.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Set the height from the space it has on the page.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; there is room beside the carousel on small screens, so people can still scroll the page.
+Do not: rotate a horizontal carousel with CSS, or write your own drag or scroll handling.
+Check: the photos move up and down and two are in view; the buttons are at the top and bottom and the markers at the side; the up and down arrow keys work when the carousel has focus; next on the last photo continues with the first; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel'
+
+const settings = {
+  dir: 'ttb',
+  // A vertical carousel needs a fixed height
+  height: 400,
+  itemsToShow: 2,
+  gap: 8,
+  snapAlign: 'start',
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+      <Pagination />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+  --vc-pgn-active-color: #fff;
+  --vc-pgn-background-color: rgb(255 255 255 / 60%);
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+```
+
+---
+
+# Breakpoints
+
+Source: https://vue3-carousel.ismail9k.com/examples/breakpoints.md
+
+A row that shows more photos when it has more room, from one to four.
+
+## When to use it
+
+Use it when the same carousel appears on phones and wide screens, or in both a sidebar and a full-width section.
+
+## Demo
+
+Eight photos in a box you can resize. Drag its bottom right corner: the number of photos changes at 300, 400 and 500 pixels.
+
+## Parts and settings used
+
+- [`breakpoints`](https://vue3-carousel.ismail9k.com/config.md): the settings to change from each minimum width
+- [`breakpointMode: 'carousel'`](https://vue3-carousel.ismail9k.com/config.md): measures the carousel instead of the window
+- [`itemsToScroll`](https://vue3-carousel.ismail9k.com/config.md): the photos in view, so Next shows new ones each time
+- [`snapAlign: 'start'`](https://vue3-carousel.ismail9k.com/config.md): lines the first photo up with the edge
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a responsive photo carousel in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/breakpoints.md
+Use: Carousel and Slide with one photo per slide; itemsToShow 1, gap 8, snapAlign "start" and a fixed height of 200; breakpoints with breakpointMode "carousel" for 2 photos from 300px, 3 from 400px and 4 from 500px, each with itemsToScroll set to the same number; Navigation in the addons slot.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Choose the widths from the size its images need, and keep itemsToScroll in step with itemsToShow. Leave out the resizable box, which is only for the demo.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about.
+Do not: write a resize listener, read the window width or render a different carousel per screen size, because breakpoints already does this.
+Check: the number of photos changes at each width when the space around the carousel is resized; next shows new photos on every press; the previous button is disabled at the start and the next button at the end; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 1,
+  gap: 8,
+  snapAlign: 'start',
+  // 'carousel' measures the carousel itself, 'viewport' (default) the window
+  breakpointMode: 'carousel',
+  // Each key is a minimum width in pixels; settings it leaves out keep the value above
+  breakpoints: {
+    300: { itemsToShow: 2, itemsToScroll: 2 },
+    400: { itemsToShow: 3, itemsToScroll: 3 },
+    500: { itemsToShow: 4, itemsToScroll: 4 },
+  },
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <!-- Only for the demo: drag the bottom right corner to change the width -->
+  <div class="resizable">
+    <Carousel v-bind="settings" class="photos">
+      <Slide v-for="photo in photos" :key="photo.id">
+        <img :src="photo.url" :alt="photo.alt" />
+      </Slide>
+
+      <template #addons>
+        <Navigation />
+      </template>
+    </Carousel>
+  </div>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.resizable {
+  border: 2px dashed gray;
+  max-width: 100%;
+  overflow: auto;
+  padding: 2px;
+  resize: horizontal;
+}
+</style>
+```
+
+---
+
+# Autoplay
+
+Source: https://vue3-carousel.ismail9k.com/examples/autoplay.md
+
+A row of photos that moves on by itself, with a button to pause it.
+
+## When to use it
+
+Use it for photos that people can miss without losing anything. For large messages with text and links, a [hero banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md) fits better.
+
+## Demo
+
+Eight photos, two at a time. The row moves every four seconds, waits while the pointer or keyboard focus is on it, and can be paused.
+
+## Parts and settings used
+
+- [`Autoplay`](https://vue3-carousel.ismail9k.com/components/autoplay.md): the timer and the pause button; use it instead of the `autoplay` setting, which has no button
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): continues from the last photo to the first; without it `Autoplay` pauses at the last one
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons
+- [`height`](https://vue3-carousel.ismail9k.com/config.md): keeps the page still while images load
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a photo carousel that moves by itself in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/autoplay.md
+Use: Carousel and Slide with one photo per slide; itemsToShow 2, gap 8, snapAlign "start", wrapAround and a fixed height of 200; in the addons slot, Autoplay with a delay of 4000 for the timer and pause button, and Navigation for previous and next.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Raise the delay if the slides have text to read.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; the pause button stays visible and does not cover anything important.
+Do not: write a timer or a hover listener, and do not set the carousel's autoplay prop, because the Autoplay part replaces it.
+Check: the row moves after four seconds and continues from the last photo to the first; it waits while the pointer is over it; the pause button stops it and its label changes to "Play automatic slides"; with reduced motion turned on in the system it starts paused; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Autoplay, Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 2,
+  gap: 8,
+  snapAlign: 'start',
+  // Without it, Autoplay pauses at the last photo
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Autoplay :delay="4000" />
+      <Navigation />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-autoplay-background: rgb(0 0 0 / 70%);
+  --vc-autoplay-color: #fff;
+  --vc-autoplay-size: 40px;
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.photos .carousel__autoplay {
+  border-radius: 50%;
+  margin: 8px;
+}
+</style>
+```
+
+---
+
+# Marquee
+
+Source: https://vue3-carousel.ismail9k.com/examples/marquee.md
+
+A strip of photos that glides past at a constant speed and never stops on one.
+
+## When to use it
+
+Use it for decoration, such as partner logos or a mood strip. When people need to look at or select an item, use a carousel that stops, such as [autoplay](https://vue3-carousel.ismail9k.com/examples/autoplay.md).
+
+## Demo
+
+Eight photos, three at a time. The strip waits while the pointer is over it.
+
+## Parts and settings used
+
+- [`marquee`](https://vue3-carousel.ismail9k.com/config.md): moves the slides without stopping, in a seamless loop
+- [`marqueeSpeed`](https://vue3-carousel.ismail9k.com/config.md): the speed in pixels per second
+- [`pauseAutoplayOnHover`](https://vue3-carousel.ismail9k.com/config.md): stops the strip under the pointer
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md), [`gap`](https://vue3-carousel.ismail9k.com/config.md) and [`height`](https://vue3-carousel.ismail9k.com/config.md): the size of each photo and the space between them
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the strip for screen readers
+
+## Prompt
+
+```text
+Build a continuously moving strip of images in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/marquee.md
+Use: Carousel and Slide with one image per slide; marquee with marqueeSpeed 60 and pauseAutoplayOnHover; itemsToShow 3, gap 8 and a fixed height of 160; a prefers-reduced-motion rule that sets animation-play-state to paused on carousel__track, with a selector stronger than .carousel.is-marquee .carousel__track.
+Adapt: take the images, their descriptions, sizes and colors from this project. For logos, use object-fit contain and a smaller height.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; nothing important appears only in the strip, because it has no buttons and cannot be dragged; the reduced motion rule stays.
+Do not: write your own animation or copy the slides for the loop; do not add Navigation, Pagination, Autoplay or wrapAround, because they do nothing in a marquee.
+Check: the strip moves at an even speed and the loop has no jump or gap; it stops under the pointer and goes on when the pointer leaves; with reduced motion turned on in the system it does not move; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 160,
+  itemsToShow: 3,
+  gap: 8,
+  marquee: true,
+  // Pixels per second
+  marqueeSpeed: 60,
+  // Also pauses the marquee
+  pauseAutoplayOnHover: true,
+  i18n: { ariaGallery: 'Travel photos' },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+  </Carousel>
+</template>
+
+<style>
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Outranks the library rule that starts the animation */
+  .photos.carousel.is-marquee .carousel__track {
+    animation-play-state: paused;
+  }
+}
+</style>
+```
+
+---
+
+# Mouse Wheel
+
+Source: https://vue3-carousel.ismail9k.com/examples/mouse-wheel.md
+
+A row of photos that also moves with the mouse wheel or a trackpad.
+
+## When to use it
+
+Use it when the carousel is the main thing on the screen, such as a full-screen gallery. In the middle of a long page it stops the page from scrolling while the pointer is over it.
+
+## Demo
+
+Eight photos, two at a time, in a loop. Put the pointer on the row and turn the wheel.
+
+## Parts and settings used
+
+- [`mouseWheel`](https://vue3-carousel.ismail9k.com/config.md#wheel-options): moves one photo per turn of the wheel; its `ignoreCrossAxis` option leaves vertical scrolling to the page
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): continues from the last photo to the first
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons, for people without a wheel
+- [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md): one marker per photo, to jump to it
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a photo carousel that moves with the mouse wheel in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/mouse-wheel.md
+Use: Carousel and Slide with one photo per slide; mouseWheel and wrapAround; itemsToShow 2, gap 8, snapAlign "start" and a fixed height of 200; Navigation and Pagination in the addons slot.
+Adapt: take the photos, their descriptions, sizes and colors from this project. If the carousel is part of a page that scrolls, set mouseWheel to { ignoreCrossAxis: true }, so only sideways scrolling moves it.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; the buttons stay, because not everyone has a wheel.
+Do not: add your own wheel listener or throttle, because mouseWheel already does this.
+Check: turning the wheel down over the row shows the next photo and turning it up the previous one; the page scrolls as usual when the pointer is outside the row; the buttons and markers work too; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 2,
+  gap: 8,
+  snapAlign: 'start',
+  mouseWheel: true,
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+      <Pagination />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+  --vc-pgn-active-color: #fff;
+  --vc-pgn-background-color: rgb(255 255 255 / 60%);
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+```
+
+---
+
+# Native CSS
+
+Source: https://vue3-carousel.ismail9k.com/examples/native-css.md
+
+A row of photos scrolled by the browser itself, with buttons and markers drawn in CSS where the browser supports them.
+
+## When to use it
+
+Use it when the browser's own scrolling feel matters most, especially on touch screens. It has no loop, fade or mouse drag; when you need those, start from the [basic](https://vue3-carousel.ismail9k.com/examples/basic.md) example.
+
+## Demo
+
+Eight photos, with part of the third in view. Swipe, scroll sideways or use the buttons.
+
+## Parts and settings used
+
+- [`nativeCss`](https://vue3-carousel.ismail9k.com/config.md#native-css-mode): lets the browser scroll and snap; `navigation` and `pagination` ask it to draw the [controls](https://vue3-carousel.ismail9k.com/config.md#css-only-controls)
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md) and [`Pagination`](https://vue3-carousel.ismail9k.com/components/pagination.md): the fallback, hidden where the browser draws its own
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md): a fraction leaves part of the next photo in view, which shows there is more
+- [`snapAlign: 'start'`](https://vue3-carousel.ismail9k.com/config.md): lines photos up with the edge
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a photo carousel that uses native browser scrolling in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/native-css.md
+Use: Carousel and Slide with one photo per slide; nativeCss with navigation and pagination set to true; itemsToShow 2.5, gap 8, snapAlign "start" and a fixed height of 200; Navigation and Pagination in the addons slot as the fallback for browsers without CSS scroll buttons.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Style both kinds of controls with the --vc-nav and --vc-pgn variables.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; Navigation and Pagination stay in the addons slot, even if they are hidden in your browser.
+Do not: set wrapAround, slideEffect "fade", mouseDrag or mouseWheel, because they are off in this mode; do not write scroll or snap code.
+Check: swiping or scrolling sideways moves the row and it settles on a photo; only one set of buttons and markers is visible; the buttons and markers move the row; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 2.5,
+  gap: 8,
+  snapAlign: 'start',
+  // Buttons and markers drawn by the browser where it supports them;
+  // Navigation and Pagination below are the fallback elsewhere
+  nativeCss: { navigation: true, pagination: true },
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+      <Pagination />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+  --vc-pgn-active-color: #fff;
+  --vc-pgn-background-color: rgb(255 255 255 / 60%);
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+```
+
+---
+
+# Active Classes
+
+Source: https://vue3-carousel.ismail9k.com/examples/active-classes.md
+
+A row where the current photo stands flat in front and the others tilt away, using only CSS on the slide classes.
+
+## When to use it
+
+Use it to draw attention to the current item in a set of similar images. For stronger effects, see the [3D carousel](https://vue3-carousel.ismail9k.com/examples/3d-carousel.md) or the [viewfinder flip](https://vue3-carousel.ismail9k.com/examples/viewfinder-flip.md).
+
+## Demo
+
+Eight photos in a loop. The current one is full size, and the ones beside it are smaller, turned and lighter.
+
+## Parts and settings used
+
+- [`carousel__slide--active`, `--prev`, `--next` and `--sliding`](https://vue3-carousel.ismail9k.com/components/slide.md): the classes the CSS uses to style each photo by its place
+- [`itemsToShow`](https://vue3-carousel.ismail9k.com/config.md): 3.5, so there are photos on both sides of the current one
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): keeps photos on both sides, also at the ends
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a photo carousel that highlights the current photo in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/active-classes.md
+Use: Carousel and Slide with one photo per slide; itemsToShow 3.5, wrapAround and a fixed height of 200; Navigation in the addons slot; CSS on carousel__slide--active, --prev and --next for the size, angle and opacity of each photo, with perspective on carousel__viewport; a transition on carousel__slide--sliding and while the carousel has the is-dragging class.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Change the angles, scale and opacity to suit its style.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; the transition is off when the system asks for reduced motion; the styles apply only inside this carousel.
+Do not: work out the current photo in JavaScript or add classes yourself, because the carousel already sets them; do not put a transform on carousel__track, because the carousel moves it.
+Check: the current photo is centered, flat and fully opaque, with tilted photos on both sides; the effect follows the buttons and dragging; going from the last photo to the first looks the same as any other step; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+
+const settings = {
+  height: 200,
+  itemsToShow: 3.5,
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Travel photos',
+    ariaNavigateToSlide: 'Show photo {slideNumber}',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.photos .carousel__viewport {
+  perspective: 2000px;
+}
+
+.photos .carousel__track {
+  transform-style: preserve-3d;
+}
+
+/* Photos before the previous one */
+.photos .carousel__slide {
+  opacity: 0.7;
+  transform: translateX(10px) rotateY(-12deg) scale(0.9);
+}
+
+.photos.is-dragging .carousel__slide,
+.photos .carousel__slide--sliding {
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+.photos .carousel__slide--prev {
+  opacity: 0.9;
+  transform: rotateY(-10deg) scale(0.95);
+}
+
+.photos .carousel__slide--active {
+  opacity: 1;
+  transform: rotateY(0) scale(1);
+}
+
+/* Photos after the next one */
+.photos .carousel__slide--next ~ .carousel__slide {
+  opacity: 0.7;
+  transform: translateX(-10px) rotateY(12deg) scale(0.9);
+}
+
+.photos .carousel__slide--next {
+  opacity: 0.9;
+  transform: rotateY(10deg) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photos.is-dragging .carousel__slide,
+  .photos .carousel__slide--sliding {
+    transition: none;
+  }
+}
+</style>
+```
+
+---
+
+# Custom Navigation
+
+Source: https://vue3-carousel.ismail9k.com/examples/custom-navigation.md
+
+One photo at a time, moved by your own buttons and a list to choose from.
+
+## When to use it
+
+Use it when the controls must be part of your own layout or use your own button component. To change only the icons or colors, the [Navigation](https://vue3-carousel.ismail9k.com/components/navigation.md) slots and variables are simpler.
+
+## Demo
+
+Eight photos. The controls are regular HTML below the carousel.
+
+## Parts and settings used
+
+- [`next()` and `prev()`](https://vue3-carousel.ismail9k.com/api/methods.md): called on the carousel through a template ref
+- [`v-model`](https://vue3-carousel.ismail9k.com/config.md): the current photo, shared with the list and used to disable the buttons at the ends
+- [`height`](https://vue3-carousel.ismail9k.com/config.md): keeps the page still while images load
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel for screen readers
+
+## Prompt
+
+```text
+Build a photo carousel with its own controls in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/custom-navigation.md
+Use: Carousel and Slide with itemsToShow 1 and a fixed height of 200; a template ref on the Carousel to call next() and prev() from two buttons; v-model for the current photo, shared with a select element that jumps to any photo.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Use its own button and select components if it has them.
+Keep: every image has alt text that describes it; ariaGallery in i18n says what the photos are about; the controls are real buttons with text or an aria-label; the previous button is disabled on the first photo and the next button on the last.
+Do not: add Navigation as well, move the track yourself or keep a second copy of the current index.
+Check: both buttons move one photo; choosing a number opens that photo; dragging the photo updates the number; the buttons are disabled at the ends; everything works with the keyboard; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Slide } from 'vue3-carousel'
+import { ref } from 'vue'
+
+const carousel = ref()
+const currentSlide = ref(0)
+
+const settings = {
+  height: 200,
+  itemsToShow: 1,
+  i18n: { ariaGallery: 'Travel photos' },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel ref="carousel" v-model="currentSlide" v-bind="settings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+  </Carousel>
+
+  <div class="controls">
+    <button type="button" :disabled="currentSlide === 0" @click="carousel.prev()">
+      Previous
+    </button>
+    <label>
+      Photo
+      <select v-model="currentSlide">
+        <option v-for="(photo, index) in photos" :key="photo.id" :value="index">
+          {{ index + 1 }}
+        </option>
+      </select>
+      of {{ photos.length }}
+    </label>
+    <button
+      type="button"
+      :disabled="currentSlide === photos.length - 1"
+      @click="carousel.next()"
+    >
+      Next
+    </button>
+  </div>
+</template>
+
+<style>
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.controls {
+  align-items: center;
+  display: flex;
+  font-family: system-ui, sans-serif;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 12px;
+}
+</style>
+```
+
+---
+
+# Synced Carousels
+
+Source: https://vue3-carousel.ismail9k.com/examples/synced-carousels.md
+
+A large photo and a row of small ones, built from two carousels that move together.
+
+## When to use it
+
+Use it when both carousels need their own settings, such as an endless row. For a plain row of small pictures, the [gallery with thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md) is simpler and needs one carousel.
+
+## Demo
+
+Eight photos. Select, drag or step through the small ones, and the large photo fades to match.
+
+## Parts and settings used
+
+- [`v-model`](https://vue3-carousel.ismail9k.com/config.md): the same value on both carousels keeps them on the same photo
+- [`slideEffect: 'fade'`](https://vue3-carousel.ismail9k.com/config.md): changes the large photo in place
+- [`wrapAround`](https://vue3-carousel.ismail9k.com/config.md): makes the row of small photos endless
+- [`mouseDrag` and `touchDrag`](https://vue3-carousel.ismail9k.com/config.md): off for the large photo, so only the row is dragged
+- [`Navigation`](https://vue3-carousel.ismail9k.com/components/navigation.md): the previous and next buttons, on the row
+- [`i18n`](https://vue3-carousel.ismail9k.com/config.md#i18n): names the carousel and its buttons for screen readers
+
+## Prompt
+
+```text
+Build a photo gallery from two synced carousels in this Vue 3 project with vue3-carousel 0.20.0 or newer.
+Reference: https://vue3-carousel.ismail9k.com/examples/synced-carousels.md
+Use: two Carousels with the same photos and the same v-model; the large one with itemsToShow 1, slideEffect "fade", wrapAround, a height of 320, and mouseDrag and touchDrag off; the row with itemsToShow 5, gap 8, wrapAround, a height of 80 and Navigation in the addons slot; a button in each slide of the row that sets the shared value to its index; the carousel__slide--active class to mark the current one.
+Adapt: take the photos, their descriptions, sizes and colors from this project. Load small versions of the images for the row if the project has them.
+Keep: every large photo has alt text that describes it; the images in the row have an empty alt because their buttons are labelled; the current one is marked with more than a slight color change; ariaGallery in i18n is different for each carousel.
+Do not: copy the index between the carousels with watchers or events, because the shared v-model already does this.
+Check: selecting a small photo opens it; dragging the row or using its buttons changes the large photo; going from the last photo to the first works without a jump; the current small photo is clearly marked and can be opened with the keyboard; at 375px wide the page has no sideways scroll; the console has no errors or warnings.
+```
+
+## Code
+
+```vue
+<script setup>
+import 'vue3-carousel/carousel.css'
+import { Carousel, Navigation, Slide } from 'vue3-carousel'
+import { ref } from 'vue'
+
+// Shared by both carousels, so moving one moves the other
+const currentSlide = ref(0)
+
+const gallerySettings = {
+  height: 320,
+  itemsToShow: 1,
+  slideEffect: 'fade',
+  wrapAround: true,
+  mouseDrag: false,
+  touchDrag: false,
+  i18n: { ariaGallery: 'Travel photos' },
+}
+
+const rowSettings = {
+  height: 80,
+  itemsToShow: 5,
+  gap: 8,
+  wrapAround: true,
+  i18n: {
+    ariaGallery: 'Choose a photo',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
+}
+
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
+}))
+</script>
+
+<template>
+  <Carousel v-model="currentSlide" v-bind="gallerySettings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
+    </Slide>
+  </Carousel>
+
+  <Carousel v-model="currentSlide" v-bind="rowSettings" class="photos photos--row">
+    <Slide v-for="(photo, index) in photos" :key="photo.id">
+      <button
+        type="button"
+        class="choice"
+        :aria-label="`Show photo ${index + 1}`"
+        :aria-current="index === currentSlide"
+        @click="currentSlide = index"
+      >
+        <!-- Empty alt: the button already has a label -->
+        <img :src="photo.url" alt="" />
+      </button>
+    </Slide>
+
+    <template #addons>
+      <Navigation />
+    </template>
+  </Carousel>
+</template>
+
+<style>
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
+}
+
+.photos img {
+  border-radius: 8px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.photos--row {
+  margin-top: 8px;
+}
+
+.choice {
+  background: none;
+  border: 3px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  height: 100%;
+  padding: 0;
+  width: 100%;
+}
+
+/* The class also marks the copies that make the loop */
+.photos--row .carousel__slide--active .choice {
+  border-color: #2563eb;
+}
+
+.choice:focus-visible {
+  outline: 3px solid #2563eb;
+  /* Inside the button, because the carousel hides what is outside it */
+  outline-offset: -6px;
 }
 </style>
 ```

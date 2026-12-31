@@ -11,7 +11,7 @@ Every page below is also served as Markdown at its `.md` URL. The whole document
 - [Getting Started](https://vue3-carousel.ismail9k.com/getting-started.md): First step is to install it using `yarn` or `npm`
 - [Choosing Parts](https://vue3-carousel.ismail9k.com/choosing-parts.md): Pick the parts and settings a use case needs, and combine them instead of writing carousel logic by hand.
 - [Configuration](https://vue3-carousel.ismail9k.com/config.md): Vue 3 Carousel offers a comprehensive set of configuration options to customize its behavior and appearance. This page documents all available props, their types, default values, and usage guidelines.
-- [Examples](https://vue3-carousel.ismail9k.com/examples.md): This page showcases examples of the carousel component with live demos. Explore different configurations from basic to advanced, and use the provided code samples as starting points for your own implementations.
+- [Examples](https://vue3-carousel.ismail9k.com/examples.md): Each example has its own page with a live demo, the parts and settings it uses, a prompt you can paste into a coding agent, and the full code.
 
 ## Components
 
@@ -24,16 +24,33 @@ Every page below is also served as Markdown at its `.md` URL. The whole document
 - [Progress](https://vue3-carousel.ismail9k.com/components/progress.md): The Progress component shows the position in the carousel as a bar that fills up toward the last slide. (added in 0.20.0)
 - [Counter](https://vue3-carousel.ismail9k.com/components/counter.md): The Counter component shows the position in the carousel as text, such as "3 / 10". (added in 0.20.0)
 
-## Examples with prompts
+## Example Designs
 
 - [Product Cards](https://vue3-carousel.ismail9k.com/examples/product-cards.md): A row of product cards that shows more cards on wider screens, with part of the next card in view.
 - [Hero Banner](https://vue3-carousel.ismail9k.com/examples/hero-banner.md): A large banner at the top of a page that fades between a few messages, with a pause button and a position bar.
+- [Spotlight Gallery](https://vue3-carousel.ismail9k.com/examples/spotlight-gallery.md): One large card in the middle with part of the next and previous cards on both sides. Dots below show the position, and the current one fills up until the gallery moves on.
+- [Card Shelves](https://vue3-carousel.ismail9k.com/examples/card-shelves.md): Rows of cards that line up with the page and run off its edge, each with a link to the full list and the buttons below.
+- [Scrollbar Cards](https://vue3-carousel.ismail9k.com/examples/scrollbar-cards.md): A row of story cards with a slim scrollbar below it, and the buttons above on the right.
 - [Gallery with Thumbnails](https://vue3-carousel.ismail9k.com/examples/gallery-thumbnails.md): One large photo at a time, with a counter on it and a row of small pictures below to jump between photos.
 - [Polaroid Arc](https://vue3-carousel.ismail9k.com/examples/polaroid-arc.md): Instant photos fanned around a large wheel. The wheel turns as you drag, the title rolls along the same curve and the background takes the color of the current photo.
 - [3D Carousel](https://vue3-carousel.ismail9k.com/examples/3d-carousel.md): A ring of photos that turns in 3D. Drag it to spin it, and select a photo to see it larger.
 - [Polaroids on a String](https://vue3-carousel.ismail9k.com/examples/polaroid-string.md): Instant photos pegged to a sagging string that slide along it and swing as you drag.
 - [Viewfinder Flip](https://vue3-carousel.ismail9k.com/examples/viewfinder-flip.md): A row of folded photos where the current one turns flat inside a fixed frame, like looking through a viewfinder.
 - [Card Deck](https://vue3-carousel.ismail9k.com/examples/card-deck.md): A pile of photos where the top card slides off to the side and goes back under the others.
+
+## Example Features
+
+- [Basic](https://vue3-carousel.ismail9k.com/examples/basic.md): A row of photos with buttons and markers, using only a few settings.
+- [Wrap Around](https://vue3-carousel.ismail9k.com/examples/wrap-around.md): A row of photos that continues from the last one to the first, in both directions.
+- [Vertical](https://vue3-carousel.ismail9k.com/examples/vertical.md): Photos stacked in a column that moves up and down.
+- [Breakpoints](https://vue3-carousel.ismail9k.com/examples/breakpoints.md): A row that shows more photos when it has more room, from one to four.
+- [Autoplay](https://vue3-carousel.ismail9k.com/examples/autoplay.md): A row of photos that moves on by itself, with a button to pause it.
+- [Marquee](https://vue3-carousel.ismail9k.com/examples/marquee.md): A strip of photos that glides past at a constant speed and never stops on one.
+- [Mouse Wheel](https://vue3-carousel.ismail9k.com/examples/mouse-wheel.md): A row of photos that also moves with the mouse wheel or a trackpad.
+- [Native CSS](https://vue3-carousel.ismail9k.com/examples/native-css.md): A row of photos scrolled by the browser itself, with buttons and markers drawn in CSS where the browser supports them.
+- [Active Classes](https://vue3-carousel.ismail9k.com/examples/active-classes.md): A row where the current photo stands flat in front and the others tilt away, using only CSS on the slide classes.
+- [Custom Navigation](https://vue3-carousel.ismail9k.com/examples/custom-navigation.md): One photo at a time, moved by your own buttons and a list to choose from.
+- [Synced Carousels](https://vue3-carousel.ismail9k.com/examples/synced-carousels.md): A large photo and a row of small ones, built from two carousels that move together.
 
 ## API
 
