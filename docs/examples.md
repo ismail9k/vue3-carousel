@@ -10,6 +10,7 @@ Complete looks for a specific purpose.
 - [Hero banner](/examples/hero-banner): large messages that fade on a timer, with a pause button
 - [Spotlight gallery](/examples/spotlight-gallery): a large centered card with its neighbors in view and a dot that fills
 - [Card shelves](/examples/card-shelves): rows of cards that run off the page, with buttons below
+- [Scrollbar cards](/examples/scrollbar-cards): a row of story cards with a slim scrollbar below
 - [Gallery with thumbnails](/examples/gallery-thumbnails): one large photo with small pictures to jump between
 - [Polaroid arc](/examples/polaroid-arc): instant photos on a wheel that turns as you drag
 - [3D carousel](/examples/3d-carousel): a ring of photos that spins when dragged
