@@ -1,52 +1,67 @@
 <script setup>
 import '../../dist/carousel.css'
-import { Carousel, Slide, Navigation } from '../../dist/carousel.mjs'
+import { Carousel, Navigation, Slide } from '../../dist/carousel.mjs'
 import { ref } from 'vue'
 
+// Shared by both carousels, so moving one moves the other
 const currentSlide = ref(0)
 
-const slideTo = (nextSlide) => (currentSlide.value = nextSlide)
-
-const galleryConfig = {
+const gallerySettings = {
+  height: 320,
   itemsToShow: 1,
-  wrapAround: true,
   slideEffect: 'fade',
+  wrapAround: true,
   mouseDrag: false,
   touchDrag: false,
-  height: 320,
+  i18n: { ariaGallery: 'Travel photos' },
 }
 
-const thumbnailsConfig = {
+const rowSettings = {
   height: 80,
-  itemsToShow: 6,
+  itemsToShow: 5,
+  gap: 8,
   wrapAround: true,
-  touchDrag: false,
-  gap: 10,
+  i18n: {
+    ariaGallery: 'Choose a photo',
+    ariaNextSlide: 'Next photo',
+    ariaPreviousSlide: 'Previous photo',
+  },
 }
 
-const images = Array.from({ length: 10 }, (_, index) => ({
-  id: index + 1,
-  url: `https://picsum.photos/seed/${Math.random()}/800/600`,
+const photos = [
+  { id: 1015, alt: 'A blue fjord between steep rock walls' },
+  { id: 1016, alt: 'A red rock canyon at sunset' },
+  { id: 1018, alt: 'A path winding through green hills under low clouds' },
+  { id: 1036, alt: 'A snowy camp in front of mountain peaks' },
+  { id: 1039, alt: 'A waterfall dropping into a green forest valley' },
+  { id: 58, alt: 'A lighthouse on a rocky shore, in black and white' },
+  { id: 49, alt: 'White houses and a windmill on a hillside above the sea' },
+  { id: 76, alt: 'A green bicycle leaning on a weathered wooden shed' },
+].map((photo) => ({
+  ...photo,
+  url: `https://picsum.photos/id/${photo.id}/800/600`,
 }))
 </script>
 
 <template>
-  <Carousel id="gallery" v-bind="galleryConfig" v-model="currentSlide">
-    <Slide v-for="image in images" :key="image.id">
-      <img :src="image.url" alt="Gallery Image" class="gallery-image" />
+  <Carousel v-model="currentSlide" v-bind="gallerySettings" class="photos">
+    <Slide v-for="photo in photos" :key="photo.id">
+      <img :src="photo.url" :alt="photo.alt" />
     </Slide>
   </Carousel>
 
-  <Carousel id="thumbnails" v-bind="thumbnailsConfig" v-model="currentSlide">
-    <Slide v-for="image in images" :key="image.id">
-      <template #default="{ currentIndex, isActive }">
-        <div
-          :class="['thumbnail', { 'is-active': isActive }]"
-          @click="slideTo(currentIndex)"
-        >
-          <img :src="image.url" alt="Thumbnail Image" class="thumbnail-image" />
-        </div>
-      </template>
+  <Carousel v-model="currentSlide" v-bind="rowSettings" class="photos photos--row">
+    <Slide v-for="(photo, index) in photos" :key="photo.id">
+      <button
+        type="button"
+        class="choice"
+        :aria-label="`Show photo ${index + 1}`"
+        :aria-current="index === currentSlide"
+        @click="currentSlide = index"
+      >
+        <!-- Empty alt: the button already has a label -->
+        <img :src="photo.url" alt="" />
+      </button>
     </Slide>
 
     <template #addons>
@@ -56,40 +71,45 @@ const images = Array.from({ length: 10 }, (_, index) => ({
 </template>
 
 <style>
-:root {
-  background-color: #242424;
+.photos {
+  --vc-nav-background: rgb(0 0 0 / 70%);
+  --vc-nav-border-radius: 50%;
+  --vc-nav-color: #fff;
+  --vc-nav-color-hover: #fff;
+  --vc-nav-height: 40px;
+  --vc-nav-width: 40px;
 }
 
-.carousel {
-  --vc-nav-background: rgba(255, 255, 255, 0.7);
-  --vc-nav-border-radius: 100%;
-}
-
-img {
+.photos img {
   border-radius: 8px;
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
-}
-
-.gallery-image {
-  border-radius: 16px;
-}
-
-#thumbnails {
-  margin-top: 10px;
-}
-
-.thumbnail {
-  height: 100%;
   width: 100%;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.3s ease-in-out;
 }
 
-.thumbnail.is-active,
-.thumbnail:hover {
-  opacity: 1;
+.photos--row {
+  margin-top: 8px;
+}
+
+.choice {
+  background: none;
+  border: 3px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  height: 100%;
+  padding: 0;
+  width: 100%;
+}
+
+/* The class also marks the copies that make the loop */
+.photos--row .carousel__slide--active .choice {
+  border-color: #2563eb;
+}
+
+.choice:focus-visible {
+  outline: 3px solid #2563eb;
+  /* Inside the button, because the carousel hides what is outside it */
+  outline-offset: -6px;
 }
 </style>

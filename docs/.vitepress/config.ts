@@ -26,16 +26,35 @@ const sidebar = [
     ],
   },
   {
-    text: 'Examples with prompts',
+    text: 'Example Designs',
     items: [
       { text: 'Product Cards', link: '/examples/product-cards' },
       { text: 'Hero Banner', link: '/examples/hero-banner' },
+      { text: 'Spotlight Gallery', link: '/examples/spotlight-gallery' },
+      { text: 'Card Shelves', link: '/examples/card-shelves' },
+      { text: 'Scrollbar Cards', link: '/examples/scrollbar-cards' },
       { text: 'Gallery with Thumbnails', link: '/examples/gallery-thumbnails' },
       { text: 'Polaroid Arc', link: '/examples/polaroid-arc' },
       { text: '3D Carousel', link: '/examples/3d-carousel' },
       { text: 'Polaroids on a String', link: '/examples/polaroid-string' },
       { text: 'Viewfinder Flip', link: '/examples/viewfinder-flip' },
       { text: 'Card Deck', link: '/examples/card-deck' },
+    ],
+  },
+  {
+    text: 'Example Features',
+    items: [
+      { text: 'Basic', link: '/examples/basic' },
+      { text: 'Wrap Around', link: '/examples/wrap-around' },
+      { text: 'Vertical', link: '/examples/vertical' },
+      { text: 'Breakpoints', link: '/examples/breakpoints' },
+      { text: 'Autoplay', link: '/examples/autoplay' },
+      { text: 'Marquee', link: '/examples/marquee' },
+      { text: 'Mouse Wheel', link: '/examples/mouse-wheel' },
+      { text: 'Native CSS', link: '/examples/native-css' },
+      { text: 'Active Classes', link: '/examples/active-classes' },
+      { text: 'Custom Navigation', link: '/examples/custom-navigation' },
+      { text: 'Synced Carousels', link: '/examples/synced-carousels' },
     ],
   },
   {
@@ -64,8 +83,8 @@ export default {
     editLinks: true,
     logo: {
       alt: 'Vue3-carousel',
-      dark: './vue3-carousel-logo-dark.svg',
-      light: './vue3-carousel-logo-light.svg',
+      dark: '/vue3-carousel-logo-dark.svg',
+      light: '/vue3-carousel-logo-light.svg',
     },
 
     nav: [{ text: 'Guide', link: '/getting-started' }],
